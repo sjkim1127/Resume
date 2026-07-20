@@ -148,12 +148,13 @@
   tags: ("Rust", "Sleigh", "P-Code", "NIR/HIR", "Concolic Execution", "TTD", "Tauri"),
 )[
   #text(size: 8.8pt, fill: rgb("#334155"))[
-    바이너리 로딩, 명령어 리프팅, 디컴파일, 프로그램 분석을 하나의 환경에서 처리하는 Rust 기반 리버스 엔지니어링 플랫폼. 외부 디컴파일러를 위임하는 래퍼가 아니라, 중간 표현과 분석 파이프라인 전체를 직접 소유하는 구조로 개발 중.
+    바이너리 로딩과 SLEIGH 기반 명령어 리프팅부터 IR 변환, 의미 분석, 제어 흐름 구조화, 의사코드 렌더링까지 전체 파이프라인을 Rust 네이티브로 직접 수행하는 리버스 엔지니어링 플랫폼.
   ]
   #v(0.1cm)
-  #bullet[Ghidra Sleigh 명세로 명령어를 디코딩하고 Raw P-Code 생성; NIR → HIR → 제어 흐름 구조화 → 타입·데이터 흐름 복구 → 의사코드 렌더링으로 이어지는 독자 디컴파일 파이프라인 전체 설계]
+  #bullet[Ghidra Sleigh 명세로 명령어를 디코딩하고 Raw P-Code 생성; NIR → HIR → 제어 흐름 구조화 → 타입·데이터 흐름 복구 → 의사코드 렌더링으로 이어지는 독자 디컴파일 파이프라인 설계 및 단계별 구현]
   #bullet[Pure-Rust P-Code 에뮬레이터, 실행 추적, Time-Travel Debugging, 심볼릭 오염 전파, 콘콜릭 경로 탐색 엔진; x86/x86-64 헤드리스 CLI 환경 중심]
   #bullet[구현 누수와 벤치마크 편향 방지를 위해 Ghidra를 행동 참조 및 검증 오라클로만 활용; 파이프라인 단계별 추적 가능한 품질 게이트 수립]
+  #bullet[외부 보안 엔지니어링 팀으로부터 CLI 사용성과 Ghidra 대비 출력 품질에 대한 기술 평가를 받아 ELF/Mach-O 로딩 및 디컴파일 품질 격차를 식별하고, SLEIGH 기반 멀티아키텍처 파이프라인 개선에 반영]
 ]
 
 
@@ -165,13 +166,13 @@
   tags: ("Python", "Rust", "Docker", "Next.js", "GitHub Actions"),
 )[
   #text(size: 8.8pt, fill: rgb("#334155"))[
-    Fission, Ghidra, Radare2+r2ghidra, angr, Snowman, rev.ng, Reko 등 8개 디컴파일러를 동일한 조건에서 비교·평가하는 독립 벤치마크 인프라.
+    Fission, Ghidra, Radare2+r2ghidra, angr, Snowman, rev.ng, Boomerang, Reko 등 8개 디컴파일러를 동일한 조건에서 비교·평가하는 독립 벤치마크 인프라.
     라이브 대시보드: #link("https://fission-benchmark.vercel.app")[fission-benchmark.vercel.app]
   ]
   #v(0.1cm)
   #bullet[각 디컴파일러를 격리된 Docker 컨테이너로 실행, 균일한 HTTP API를 통해 병렬 요청 처리; 원본 C 소스와 컴파일 메타데이터를 참조 산출물로 삼아 구조·가독성·의미 보존 지표를 계산하고 디컴파일러별 비교 리포트 생성]
   #bullet[함수 단위 Train/Holdout 분리(고정 시드), 최적화 수준별 교차 컴파일(gcc -O0·-O2), 멀티 디컴파일러 비교를 통해 평가 누수와 벤치마크 편향 완화]
-  #bullet[`valid` / `publishable` 2단계 결과 검증 게이트; 공식 실행 결과만 Vercel 대시보드에 배포하며 CI smoke run과 공식 배포를 명확히 분리해 측정 정직성 보장]
+  #bullet[`valid` / `publishable` 2단계 결과 검증 게이트; 공식 평가 결과만 대시보드에 게시해 실험 결과의 추적성과 신뢰성 확보]
 ]
 
 
@@ -189,7 +190,7 @@
   #v(0.1cm)
   #bullet[Radare2, r2ghidra, angr, CAPA, YARA, LIEF, Capstone, Volatility 3, Scapy, Qiling 등 50+ 보안 도구를 단일 MCP 인터페이스로 통합; MITRE ATT&CK 매핑 리포팅, 심볼릭 도달 가능성 분석, 퍼징 하네스 생성]
   #bullet[워크스페이스 경로 검증, 비-root Docker 격리, SAST, 시크릿 스캐닝, 의존성 감사로 구성된 보안 모델; 1,520개 유닛 테스트 통과, 코드 커버리지 82%]
-  #bullet[GitHub ★180+ 달성; Radare2 공식 프로젝트 계정(Mastodon)에 소개되었으며, AISecHub 「AI Security Tools — November 2025」 선정 및 SECFORCE, GensecAI 등 다수의 보안·개발자 커뮤니티를 통해 확산]
+  #bullet[GitHub ★180+ 달성; Radare2 공식 프로젝트 계정과 AISecHub에 소개되었으며, 다수의 보안·개발자 커뮤니티를 통해 확산]
 ]
 
 
