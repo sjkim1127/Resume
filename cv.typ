@@ -301,18 +301,18 @@
   title: "MyDearest.exe",
   subtitle: "C++20 psychological-horror visual novel with an embedded reverse-engineering VM",
   url: "store.steampowered.com/app/3671770/MyDearestexe",
-  bdg: "Steam Release",
+  bdg: "Upcoming Steam Title",
   tags: ("C++20", "Raylib", "CMake", "VM", "Disassembler", "Objective-C++", "Win32", "CI/Sanitizer"),
 )[
   #text(size: 8.8pt, fill: rgb("#334155"))[
-    pseudo-x86 가상 머신과 어셈블러·디스어셈블러를 활용한 퍼즐 시스템을 포함하는 비공개 크로스플랫폼 C++20 게임 엔진 코드베이스에 주요 기여자로 참여해 구현·테스트 및 유지보수를 수행한 Steam 출시 프로젝트.
+    pseudo-x86 가상 머신과 어셈블러·디스어셈블러를 활용한 퍼즐 시스템을 포함하는 비공개 크로스플랫폼 C++20 게임 엔진 코드베이스에 주요 기여자로 참여해 구현·테스트 및 유지보수를 수행하는 Steam 상점 공개(출시 예정) 프로젝트.
   ]
   #v(0.1cm)
   #bullet[pseudo-x86 가상 머신과 어셈블러·디스어셈블러를 활용하는 퍼즐 시스템을 포함하는 크로스플랫폼 게임 엔진 개발 참여]
-  #bullet[VM edge case, 메모리 경계 및 실행 안정성 테스트를 추가하고, 런타임 버그 수정과 성능·프레임 안정화 작업 수행]
-  #bullet[영어·러시아어·한국어를 지원하는 현지화 구조에 참여하고, GLFW raw-key input과 Unicode 조합 규칙을 이용한 커스텀 두벌식 한글 입력기 구현]
-  #bullet[macOS Objective-C++ 및 Windows Win32 플랫폼 계층 연동, CMake 기반 빌드, warning-clean compilation 및 Address/UndefinedBehaviorSanitizer 중심 CI 환경 구축 및 유지보수]
-  #bullet[비공개 코드베이스의 주요 코드 contributor로서 런타임 기능 구현, 테스트 작성, 출시 및 사후 유지보수 전 과정 협업]
+  #bullet[VM edge case와 메모리 경계 테스트를 추가하고, 런타임 버그 수정과 실행 안정성 개선 작업 수행]
+  #bullet[영어·러시아어·한국어 현지화 구조에 참여하고, GLFW raw-key input과 Unicode 조합 규칙을 이용한 커스텀 두벌식 한글 입력기 구현]
+  #bullet[macOS Objective-C++ 및 Windows Win32 플랫폼 계층 연동, CMake 기반 빌드, warning-clean compilation 및 Address/UndefinedBehaviorSanitizer 중심 CI 환경에서 협업]
+  #bullet[Steam 출시를 준비 중인 비공개 코드베이스의 주요 코드 contributor로서 런타임 기능 구현, 테스트 작성 및 유지보수 전 과정 협업]
 ]
 
 
