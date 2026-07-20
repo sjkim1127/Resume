@@ -33,11 +33,13 @@
 #let hrule = line(length: 100%, stroke: 0.35pt + divider)
 
 #let section(title) = {
-  v(0.36cm)
-  text(weight: "bold", size: 7.5pt, fill: accent, upper(title))
-  v(0.05cm)
-  hrule
-  v(0.16cm)
+  block(sticky: true)[
+    #v(0.36cm)
+    #text(weight: "bold", size: 7.5pt, fill: accent, upper(title))
+    #v(0.05cm)
+    #hrule
+    #v(0.16cm)
+  ]
 }
 
 #let tag(t) = box(
@@ -159,7 +161,7 @@
   #v(0.1cm)
 ]
 #bullet[Fission, fission-benchmark, Reversecore MCP, fossil-mcp 등 리버스 엔지니어링·디컴파일러 시스템·프로그램 분석·AI 개발 도구를 독립적으로 설계·개발·배포·유지보수]
-#bullet[프로젝트별 아키텍처 경계와 공개 output contract를 정의하고, 핵심 구현부터 테스트·벤치마크·CI·문서화·배포까지 전체 기술 수명주기를 직접 운영]
+#bullet[프로젝트별 아키텍처 경계, public interface 및 output contract를 정의하고, 핵심 구현부터 테스트·벤치마크·CI·문서화·배포까지 전체 기술 수명주기를 직접 운영]
 #bullet[Semantic Versioning, GitHub Releases, 한·영 CHANGELOG, CI 품질·보안 게이트, 기여 가이드, Pull Request 리뷰 및 maintainer checklist를 포함한 오픈소스 운영 체계 구축]
 #bullet[Reversecore MCP GitHub ★180+ 달성 및 Radare2 공식 프로젝트 계정·AISecHub 소개; 외부 보안 엔지니어링 팀이 수행한 Fission–Ghidra 비교 평가와 기술 피드백을 로더·SLEIGH 런타임·디컴파일 품질 개선에 반영]
 #v(0.2cm)
@@ -204,7 +206,7 @@
 #bullet[크몽을 포함한 프리랜서 채널을 통해 자동화 도구, 웹 크롤러, 주문형 프로그램, MCP 서버 및 AI 기반 웹 에이전트를 개발·납품; 크몽 프로필 기준 총 10건의 유료 작업을 완료하고, 공개 고객 리뷰 6건 모두 5.0/5.0 및 만족도 100% 기록]
 #bullet[모호하고 비기술적인 고객 요구사항을 실행 가능한 기술 명세와 소프트웨어 구조로 전환하고, 기존 시스템 분석 또는 신규 아키텍처 설계를 통해 맞춤형 솔루션 구현]
 #bullet[초기 요청을 그대로 구현하는 데 그치지 않고 고객의 실제 업무 흐름을 분석해 누락된 기능과 개선 방향을 제안하며, 요구사항 수집부터 개발, 테스트, 납품 및 사후 지원까지 전체 수명주기 직접 담당]
-#bullet[임박한 일정과 변경되는 요구사항에 대응해 24시간 이내 수정·납품 사례를 포함한 빠른 반복 개발을 수행하고, 결과물 품질·소통·대응 속도에 대해 고객 리뷰에서 일관된 최고 평점 확보]
+#bullet[긴급 수정과 요구사항 변경에 대응하는 짧은 개발 주기를 운영하고, 24시간 이내 수정·납품 사례를 포함해 결과물 품질, 커뮤니케이션 및 대응 속도에서 일관된 최고 평점 확보]
 
 
 // ══════════════════════════════════════════════
@@ -249,7 +251,7 @@
   #bullet[원본 PE 바이너리를 Wine 환경에 매핑하고 함수 RVA를 직접 호출하는 differential semantic oracle을 구현해, 재컴파일된 디컴파일 결과와 테스트 케이스별 동작을 비교]
   #bullet[direct function · boundary mismatch · whole-program output · adapter/compile/runtime error를 분리하는 함수 경계 검증 및 fail-taxonomy 체계 설계]
   #bullet[고정 시드 dev/holdout 분리, 컴파일러·최적화 조합 교차 평가, corpus manifest·oracle evidence·result envelope SHA-256 연결 및 overfitting report를 요구하는 publication gate 구축]
-  #bullet[36개 함수와 6개 컴파일러·최적화 조합으로 구성된 432-case 공식 core matrix를 실행하고, dev·holdout·oracle·provenance 검증을 모두 통과한 publishable benchmark artifact 생성]
+  #bullet[36개 함수와 6개 컴파일러·최적화 조합으로 구성된 432개 평가 결과의 공식 core matrix를 실행하고, dev·holdout·oracle·provenance 검증을 모두 통과한 publishable benchmark artifact 생성]
 ]
 
 
@@ -271,7 +273,6 @@
   #bullet[비동기 subprocess 스트리밍, bounded output capture, 파일 크기 기반 동적 타임아웃, 프로세스 종료·회수 및 오류 격리를 구현해 비정상적이거나 장시간 실행되는 외부 분석 도구를 안정적으로 오케스트레이션]
   #bullet[workspace 경로 격리(resolve 후 검증), shell-free argument execution, non-root Docker, 네트워크·CPU·메모리·PID 제한과 보안 회귀 테스트를 포함한 실행 보안 경계 구축]
   #bullet[1,500개 이상의 자동화 테스트, Python 3.10–3.12 매트릭스, 80% 최소 커버리지 게이트; Gitleaks·Bandit·pip-audit·Trivy 기반 CI 보안 검증 운영]
-  #bullet[GitHub ★180+ 달성; Radare2 공식 프로젝트 계정과 AISecHub에 소개되었으며 다수의 보안·개발자 커뮤니티를 통해 확산]
 ]
 
 
@@ -297,22 +298,25 @@
 ]
 
 
+// ══════════════════════════════════════════════
+//  SELECTED CONTRIBUTION
+// ══════════════════════════════════════════════
+#section("Selected Contribution")
+
 #project(
   title: "MyDearest.exe",
   subtitle: "C++20 psychological-horror visual novel with an embedded reverse-engineering VM",
   url: "store.steampowered.com/app/3671770/MyDearestexe",
-  bdg: "Upcoming Steam Title",
-  tags: ("C++20", "Raylib", "CMake", "VM", "Disassembler", "Objective-C++", "Win32", "CI/Sanitizer"),
+  bdg: "In Development",
+  tags: ("C++20", "Raylib", "CMake", "VM", "Disassembler", "Objective-C++", "Win32", "Sanitizers"),
 )[
   #text(size: 8.8pt, fill: rgb("#334155"))[
-    pseudo-x86 가상 머신과 어셈블러·디스어셈블러를 활용한 퍼즐 시스템을 포함하는 비공개 크로스플랫폼 C++20 게임 엔진 코드베이스에 주요 기여자로 참여해 구현·테스트 및 유지보수를 수행하는 Steam 상점 공개(출시 예정) 프로젝트.
+    pseudo-x86 가상 머신과 assembler/disassembler 기반 퍼즐을 중심으로 구성된 크로스플랫폼 C++20 심리 공포 비주얼 노벨의 비공개 코드베이스에 주요 contributor로 참여한 Steam 출시 예정 프로젝트.
   ]
   #v(0.1cm)
-  #bullet[pseudo-x86 가상 머신과 어셈블러·디스어셈블러를 활용하는 퍼즐 시스템을 포함하는 크로스플랫폼 게임 엔진 개발 참여]
-  #bullet[VM edge case와 메모리 경계 테스트를 추가하고, 런타임 버그 수정과 실행 안정성 개선 작업 수행]
+  #bullet[VM edge case와 메모리 경계 테스트를 추가하고, 런타임 버그 수정 및 실행 안정성 개선 수행]
   #bullet[영어·러시아어·한국어 현지화 구조에 참여하고, GLFW raw-key input과 Unicode 조합 규칙을 이용한 커스텀 두벌식 한글 입력기 구현]
-  #bullet[macOS Objective-C++ 및 Windows Win32 플랫폼 계층 연동, CMake 기반 빌드, warning-clean compilation 및 Address/UndefinedBehaviorSanitizer 중심 CI 환경에서 협업]
-  #bullet[Steam 출시를 준비 중인 비공개 코드베이스의 주요 코드 contributor로서 런타임 기능 구현, 테스트 작성 및 유지보수 전 과정 협업]
+  #bullet[macOS Objective-C++ 및 Windows Win32 플랫폼 계층, CMake 빌드와 AddressSanitizer·UndefinedBehaviorSanitizer 기반 CI 환경에서 기능 구현·테스트·유지보수 협업]
 ]
 
 
