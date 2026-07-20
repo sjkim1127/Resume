@@ -124,7 +124,7 @@
   #text(size: 8.5pt, fill: muted, "Seoul, South Korea")
   #v(0.14cm)
   #text(size: 8.3pt, fill: muted)[
-    #link("mailto:kimsumgjoo5@gmail.com")[kimsumgjoo5\@gmail.com]
+    #link("mailto:developermodekorea@gmail.com")[developermodekorea\@gmail.com]
     #h(0.45em)·#h(0.45em)
     #link("https://github.com/sjkim1127")[github.com/sjkim1127]
     #h(0.45em)·#h(0.45em)
