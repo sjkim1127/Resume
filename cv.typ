@@ -179,19 +179,23 @@
 // ── Reversecore_MCP ────────────────────────────
 #project(
   title: "Reversecore_MCP",
-  subtitle: "AI-powered reverse engineering and security analysis MCP server",
+  subtitle: "AI-native reverse engineering and security analysis MCP platform",
   url: "github.com/sjkim1127/Reversecore_MCP",
   bdg: "★ 180+",
-  tags: ("Python", "FastMCP", "Radare2", "Ghidra", "angr", "YARA", "LIEF", "Volatility 3"),
+  tags: ("Python", "FastMCP", "Radare2", "r2ghidra", "angr", "YARA", "LIEF", "Volatility 3", "Docker", "Redis", "SQLite"),
 )[
   #text(size: 8.8pt, fill: rgb("#334155"))[
-    MCP 호환 AI 클라이언트에서 정적 분석, 디컴파일, 악성코드 분석, 취약점 연구, 디지털 포렌식을 자연어로 수행할 수 있도록 설계한 AI-Native 보안 분석 서버.
+    Radare2, r2ghidra, angr, CAPA, YARA, LIEF, Volatility 3, Scapy 등 다양한 분석 엔진을 AI 에이전트가 자연어 워크플로로 사용할 수 있도록 통합한 Python 기반 보안 분석 플랫폼.
   ]
   #v(0.1cm)
-  #bullet[Radare2, r2ghidra, angr, CAPA, YARA, LIEF, Capstone, Volatility 3, Scapy, Qiling 등 50+ 보안 도구를 단일 MCP 인터페이스로 통합; MITRE ATT&CK 매핑 리포팅, 심볼릭 도달 가능성 분석, 퍼징 하네스 생성]
-  #bullet[워크스페이스 경로 검증, 비-root Docker 격리, SAST, 시크릿 스캐닝, 의존성 감사로 구성된 보안 모델; 1,520개 유닛 테스트 통과, 코드 커버리지 82%]
-  #bullet[GitHub ★180+ 달성; Radare2 공식 프로젝트 계정과 AISecHub에 소개되었으며, 다수의 보안·개발자 커뮤니티를 통해 확산]
+  #bullet[정적 분석, 디컴파일, 악성코드 트리아지, 취약점 연구, SAST, 메모리·디스크·네트워크 포렌식을 포괄하는 100개 이상의 MCP operation을 플러그인 기반 FastMCP 서버로 제공]
+  #bullet[Radare2 연결 풀, 비동기 SQLite 분석 메모리, Redis/arq 장기 작업 큐, 실행 지표 및 OBSERVED / INFERRED / POSSIBLE 증거 분류 계층을 포함한 모듈형 서버 아키텍처 설계]
+  #bullet[비동기 subprocess 스트리밍, bounded output capture, 파일 크기 기반 동적 타임아웃, 프로세스 종료·회수 및 오류 격리를 구현해 비정상적이거나 장시간 실행되는 외부 분석 도구를 안정적으로 오케스트레이션]
+  #bullet[workspace 경로 격리(resolve 후 검증), shell-free argument execution, non-root Docker, 네트워크·CPU·메모리·PID 제한과 보안 회귀 테스트를 포함한 실행 보안 경계 구축]
+  #bullet[1,500개 이상의 자동화 테스트, Python 3.10–3.12 매트릭스, 80% 최소 커버리지 게이트; Gitleaks·Bandit·pip-audit·Trivy 기반 CI 보안 검증 운영]
+  #bullet[GitHub ★180+ 달성; Radare2 공식 프로젝트 계정과 AISecHub에 소개되었으며 다수의 보안·개발자 커뮤니티를 통해 확산]
 ]
+
 
 
 // ── fossil-mcp ─────────────────────────────────
