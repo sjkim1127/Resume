@@ -143,18 +143,20 @@
 // ── Fission ────────────────────────────────────
 #project(
   title: "Fission",
-  subtitle: "Rust-native reverse engineering and binary decompilation workspace",
+  subtitle: "Rust-native decompiler and AI-assisted reverse-engineering workspace",
   url: "github.com/sjkim1127/Fission",
-  tags: ("Rust", "SLEIGH", "P-Code", "NIR/HIR", "CFG Structuring", "Concolic Execution", "TTD", "Dioxus", "GitHub Actions"),
+  tags: ("Rust", "SLEIGH", "P-Code", "NIR/HIR", "Ratatui", "Agent Tool Calling", "Concolic Execution", "TTD", "GitHub Actions"),
 )[
   #text(size: 8.8pt, fill: rgb("#334155"))[
-    바이너리 로딩과 SLEIGH 기반 명령어 리프팅부터 Fission-owned NIR/HIR, 의미 분석, 제어 흐름 구조화, 의사코드 렌더링까지 전체 디컴파일 파이프라인을 Rust로 구축하는 CLI-first 리버스 엔지니어링 시스템.
+    바이너리 로딩과 SLEIGH 기반 명령어 리프팅부터 Fission-owned NIR/HIR, 의미 분석, 제어 흐름 구조화, 의사코드 렌더링까지 전체 디컴파일 파이프라인을 Rust로 구축하고, 이를 AI 에이전트가 직접 탐색·분석할 수 있는 CLI-first 리버스 엔지니어링 시스템.
   ]
   #v(0.1cm)
-  #bullet[로더, 정적 분석, SLEIGH 프런트엔드, P-Code/NIR/HIR, 구조화, 렌더링, 자동화 및 동적 분석 계층으로 구성된 22-crate Rust 워크스페이스 설계]
-  #bullet[Ghidra의 38개 프로세서에 걸친 146개 SLEIGH specification variant를 파싱·컴파일해 결정적 산출물을 생성하는 Rust-native 프런트엔드 구축; 현재 실행 런타임과 품질 검증은 x86/x86-64에 집중]
-  #bullet[Pure-Rust P-Code 에뮬레이터, 명령어 실행 추적, Time-Travel Debugging, symbolic taint propagation 및 bounded concolic path exploration 구현]
-  #bullet[1,300개 이상의 테스트, 160-function golden corpus, 반복 실행 determinism 검사와 row-level benchmark telemetry를 기반으로 추적 가능한 품질 게이트 구축]
+  #bullet[로더, 정적 분석, SLEIGH 프런트엔드, P-Code/NIR/HIR, 구조화, 렌더링, 자동화 및 동적 분석 계층으로 구성된 22-crate 모듈형 Rust 워크스페이스 설계]
+  #bullet[Ghidra의 38개 프로세서에 걸친 146개 SLEIGH specification variant를 파싱·컴파일해 결정적 산출물을 생성하는 Rust-native 프런트엔드; 실행 런타임과 품질 검증은 x86/x86-64에 집중]
+  #bullet[Ratatui 기반 AI TUI 개발 — 스트리밍 채팅, 디스어셈블리·디컴파일 Code Explorer, 세션 영속화, provider/model 런타임 전환 및 분석 리포트 생성을 하나의 터미널 워크플로로 통합]
+  #bullet[Codex/ChatGPT, GitHub Copilot, OpenAI-compatible API, Ollama를 지원하는 multi-provider AI 계층과 재귀적 tool-calling loop 구현; 디스어셈블리·디컴파일·xrefs·call graph·Raw P-Code·annotation 등 14개 Fission-native 분석 도구 제공]
+  #bullet[바이너리 snapshot, 함수·주소·의사코드 focus state, 도구 출력 제한 및 대화 history compaction을 포함한 source-grounded agent context management 구현]
+  #bullet[Pure-Rust P-Code 에뮬레이터, Time-Travel Debugging, symbolic taint propagation 및 bounded concolic path exploration; 1,300+ 테스트, 160-function golden corpus, determinism 검사 기반 품질 게이트]
 ]
 
 
