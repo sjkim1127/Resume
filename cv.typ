@@ -76,19 +76,21 @@
 
 // ── Project block ──────────────────────────────
 #let project(title: "", subtitle: "", url: "", bdg: "", tags: (), body) = {
-  grid(
-    columns: (1fr, auto),
-    gutter: 0pt,
-    [
-      #text(weight: "bold", size: 10pt, fill: dark, title)
-      #if bdg != "" { h(0.45em); badge(bdg) }
-    ],
-    align(right + horizon,
-      link("https://" + url, text(fill: accent, size: 7.5pt, url)))
-  )
-  v(0.04cm)
-  text(size: 8.3pt, fill: muted, style: "italic", subtitle)
-  v(0.1cm)
+  block(sticky: true)[
+    #grid(
+      columns: (1fr, auto),
+      gutter: 0pt,
+      [
+        #text(weight: "bold", size: 10pt, fill: dark, title)
+        #if bdg != "" { h(0.45em); badge(bdg) }
+      ],
+      align(right + horizon,
+        link("https://" + url, text(fill: accent, size: 7.5pt, url)))
+    )
+    #v(0.04cm)
+    #text(size: 8.3pt, fill: muted, style: "italic", subtitle)
+    #v(0.1cm)
+  ]
   body
   v(0.09cm)
   for t in tags { tag(t); h(2.5pt) }
@@ -114,11 +116,11 @@
   #text(size: 8.3pt, fill: muted)[
     #link("mailto:developermodekorea@gmail.com")[developermodekorea\@gmail.com]
     #h(0.5em)·#h(0.5em)
+    #link("https://atariboy.vercel.app")[Portfolio]
+    #h(0.5em)·#h(0.5em)
     #link("https://github.com/sjkim1127")[GitHub]
     #h(0.5em)·#h(0.5em)
     #link("https://www.linkedin.com/in/sung-joo-kim-718a93303/")[LinkedIn]
-    #h(0.5em)·#h(0.5em)
-    #link("https://t.me/atariboyla")[Telegram: \@atariboyla]
   ]
 ]
 #v(0.1cm)
@@ -133,7 +135,7 @@
   저수준 프로그램 동작을 구조적이고 추적 가능한 분석 결과로 변환하는 시스템 도구를 개발합니다.
   Rust 기반 디컴파일러와 리버스 엔지니어링 워크스페이스, 재현 가능한 평가 인프라, AI 기반 보안 분석용 MCP 서버를 설계·구현해 왔습니다.
   디컴파일러 정확성, 바이너리 의미 복구, 재현 가능한 평가와 명확한 아키텍처 경계를 중시합니다.
-  또한 자동화·MCP·AI 웹 에이전트 분야에서 6개 이상의 클라이언트 프로젝트를 end-to-end로 납품했으며, 소프트웨어 입문자를 대상으로 실전 중심의 기술 교육을 진행했습니다.
+  또한 자동화·MCP·AI 웹 에이전트를 포함한 분야에서 10건의 유료 작업을 수행했으며, 소프트웨어 입문자를 대상으로 실전 중심의 기술 교육을 진행했습니다.
 ]
 
 
@@ -156,7 +158,7 @@
 #v(0.1cm)
 #bullet[Fission, fission-benchmark, Reversecore MCP, fossil-mcp 등 리버스 엔지니어링·디컴파일러 시스템·프로그램 분석·AI 개발 도구를 독립적으로 설계·개발·배포·유지보수]
 #bullet[프로젝트별 아키텍처 경계와 공개 output contract를 정의하고, 핵심 구현부터 테스트·벤치마크·CI·문서화·배포까지 전체 기술 수명주기를 직접 운영]
-#bullet[Semantic Versioning, GitHub Releases, 한·영 CHANGELOG, CI 품질·보안 게이트, output contract, 기여 가이드 및 maintainer checklist를 포함한 재현 가능한 프로젝트 운영 체계 구축]
+#bullet[Semantic Versioning, GitHub Releases, 한·영 CHANGELOG, CI 품질·보안 게이트, 기여 가이드, Pull Request 리뷰 및 maintainer checklist를 포함한 오픈소스 운영 체계 구축]
 #bullet[Reversecore MCP GitHub ★180+ 달성 및 Radare2 공식 프로젝트 계정·AISecHub 소개; 외부 보안 엔지니어링 팀이 수행한 Fission–Ghidra 비교 평가와 기술 피드백을 로더·SLEIGH 런타임·디컴파일 품질 개선에 반영]
 #v(0.2cm)
 
@@ -174,7 +176,7 @@
 #v(0.1cm)
 #bullet[컴퓨터 과학 및 소프트웨어 개발 경험이 없던 입문자 2명을 대상으로 유료 일대일 소프트웨어 엔지니어링 교육 프로그램을 직접 설계·운영하고, 크몽 공개 수강 리뷰에서 5.0/5.0 평가 확보]
 #bullet[프로그래밍 문법을 넘어 요구사항 분석, 소프트웨어 아키텍처, 기술 의사결정 및 AI-assisted development workflow를 포함한 실전 중심 교육 제공]
-#bullet[교육 수료 후 한 명은 프리랜서 소프트웨어 개발자로 전환했으며, 다른 한 명은 습득한 기술을 활용해 자체 사업을 운영]
+#bullet[교육 참여자 중 한 명은 프리랜서 소프트웨어 개발자로 전환했으며, 다른 한 명은 습득한 기술을 활용해 자체 사업을 운영]
 #v(0.2cm)
 
 // ── Freelance SE ───────────────────────────────
@@ -216,12 +218,12 @@
     바이너리 로딩과 SLEIGH 기반 명령어 리프팅부터 Fission-owned NIR/HIR, 의미 분석, 제어 흐름 구조화, 의사코드 렌더링까지 전체 디컴파일 파이프라인을 Rust로 구축하고, 이를 AI 에이전트가 직접 탐색·분석할 수 있는 CLI-first 리버스 엔지니어링 시스템.
   ]
   #v(0.1cm)
-  #bullet[로더, 정적 분석, SLEIGH 프런트엔드, P-Code/NIR/HIR, 구조화, 렌더링, 자동화 및 동적 분석 계층으로 구성된 22개 크레이트 모듈형 Rust 워크스페이스 설계]
+  #bullet[로더, 정적 분석, SLEIGH 프런트엔드, P-Code/NIR/HIR, 구조화, 렌더링, 자동화 및 동적 분석 계층을 포함하는 22개 크레이트로 구성된 모듈형 Rust 워크스페이스 설계]
   #bullet[Ghidra의 38개 프로세서에 걸친 146개 SLEIGH specification variant를 파싱·컴파일해 결정적 산출물을 생성하는 Rust-native 프런트엔드; 실행 런타임과 품질 검증은 x86/x86-64에 집중]
   #bullet[Ratatui 기반 AI TUI 개발 — 스트리밍 채팅, 디스어셈블리·디컴파일 Code Explorer, 세션 영속화, provider/model 런타임 전환 및 분석 리포트 생성을 하나의 터미널 워크플로로 통합]
   #bullet[Codex/ChatGPT, GitHub Copilot, OpenAI-compatible API, Ollama를 지원하는 multi-provider AI 계층과 재귀적 tool-calling loop 구현; 디스어셈블리·디컴파일·xrefs·call graph·Raw P-Code·annotation 등 14개 Fission-native 분석 도구 제공]
   #bullet[바이너리 snapshot, 함수·주소·의사코드 focus state, 도구 출력 제한 및 대화 history compaction을 포함한 source-grounded agent context management 구현]
-  #bullet[Pure-Rust P-Code 에뮬레이터, Time-Travel Debugging, symbolic taint propagation 및 bounded concolic path exploration; 1,300개 이상의 테스트, 160개 함수 golden corpus, determinism 검사 기반 품질 게이트]
+  #bullet[Pure-Rust P-Code 에뮬레이터, Time-Travel Debugging, symbolic taint propagation 및 bounded concolic path exploration 구현; 1,300개 이상의 테스트, 160개 함수로 구성된 golden corpus와 반복 실행 determinism 검사를 기반으로 품질 게이트 구축]
 ]
 
 
@@ -240,8 +242,8 @@
   #bullet[Fission, Ghidra, Boomerang, Radare2+r2ghidra, angr, Snowman, rev.ng, Reko, RetDec을 독립 Docker 서비스와 균일한 HTTP API로 구성하고, 바이너리·함수 주소 단위 요청을 비동기 병렬 실행하는 9개 디컴파일러 어댑터 매트릭스 구축]
   #bullet[원본 PE 바이너리를 Wine 환경에 매핑하고 함수 RVA를 직접 호출하는 differential semantic oracle을 구현해, 재컴파일된 디컴파일 결과와 테스트 케이스별 동작을 비교]
   #bullet[direct function · boundary mismatch · whole-program output · adapter/compile/runtime error를 분리하는 함수 경계 검증 및 fail-taxonomy 체계 설계]
-  #bullet[고정 시드 dev/holdout 분리, compiler·optimization 교차 평가, corpus manifest·oracle evidence·result envelope SHA-256 연결 및 overfitting report를 요구하는 publication gate 구축]
-  #bullet[36개 함수와 6개 컴파일러·최적화 조합으로 구성된 432행 공식 core matrix를 실행하고, dev·holdout·oracle·provenance 검증을 모두 통과한 publishable benchmark artifact 생성]
+  #bullet[고정 시드 dev/holdout 분리, 컴파일러·최적화 조합 교차 평가, corpus manifest·oracle evidence·result envelope SHA-256 연결 및 overfitting report를 요구하는 publication gate 구축]
+  #bullet[36개 함수와 6개 컴파일러·최적화 조합으로 구성된 432-case 공식 core matrix를 실행하고, dev·holdout·oracle·provenance 검증을 모두 통과한 publishable benchmark artifact 생성]
 ]
 
 
@@ -258,7 +260,7 @@
     Radare2, r2ghidra, angr, CAPA, YARA, LIEF, Volatility 3, Scapy 등 다양한 분석 엔진을 AI 에이전트가 자연어 워크플로로 사용할 수 있도록 통합한 Python 기반 보안 분석 플랫폼.
   ]
   #v(0.1cm)
-  #bullet[정적 분석, 디컴파일, 악성코드 트리아지, 취약점 연구, SAST, 메모리·디스크·네트워크 포렌식을 포괄하는 100개 이상의 MCP operation을 플러그인 기반 FastMCP 서버로 제공]
+  #bullet[정적 분석, 디컴파일, 악성코드 트리아지, 취약점 연구, SAST, 메모리·디스크·네트워크 포렌식을 포괄하는 100개 이상의 MCP operation(분석 작업)을 플러그인 기반 FastMCP 서버로 제공]
   #bullet[Radare2 연결 풀, 비동기 SQLite 분석 메모리, Redis/arq 장기 작업 큐, 실행 지표 및 OBSERVED / INFERRED / POSSIBLE 증거 분류 계층을 포함한 모듈형 서버 아키텍처 설계]
   #bullet[비동기 subprocess 스트리밍, bounded output capture, 파일 크기 기반 동적 타임아웃, 프로세스 종료·회수 및 오류 격리를 구현해 비정상적이거나 장시간 실행되는 외부 분석 도구를 안정적으로 오케스트레이션]
   #bullet[workspace 경로 격리(resolve 후 검증), shell-free argument execution, non-root Docker, 네트워크·CPU·메모리·PID 제한과 보안 회귀 테스트를 포함한 실행 보안 경계 구축]
@@ -279,21 +281,40 @@
     공개 오픈소스 저장소를 로컬에 클론·인덱싱하고, AI 에이전트가 자연어 질문으로 관련 구현의 정확한 파일, 심볼, 시그니처, 라인 범위와 주변 호출 관계를 탐색할 수 있게 하는 source-grounded MCP 서버.
   ]
   #v(0.1cm)
-  #bullet[fossil-core·repo·indexer·search·server 5-crate Rust 워크스페이스와 rmcp 기반 stdio MCP 서버 설계; Rust 2024 Edition, MSRV 1.88, Apache-2.0]
+  #bullet[fossil-core·repo·indexer·search·server 5개 크레이트로 구성된 Rust 워크스페이스와 rmcp 기반 stdio MCP 서버 설계; Rust 2024 Edition, MSRV 1.88, Apache-2.0]
   #bullet[tree-sitter 기반 Rust·Python·TypeScript/JS 심볼 및 호출 관계 추출; Rust 저장소는 rust-analyzer SCIP 우선 — 없으면 생성 시도 후 tree-sitter 폴백]
   #bullet[BGE-small-en-v1.5 임베딩(384차원)과 sqlite-vec KNN 검색으로 semantic vector search 구현; 임베딩 결과 없을 경우 nucleo-matcher fuzzy symbol search 수행]
   #bullet[함수·구조체·trait·클래스·interface·enum·module 단위 인덱스를 global SQLite store에 영속화; 검색 결과에 파일 경로·라인 범위·시그니처·1-hop calls/called-by 관계 제공]
-  #bullet[shallow clone, branch 또는 revision 선택, stable repository ID, clone 재사용 및 5GB LRU cache eviction을 포함한 반복 가능한 로컬 reference repository 관리 계층 구축]
+  #bullet[shallow clone, branch/tag 선택, stable repository ID, clone 재사용 및 5GB LRU cache eviction을 포함한 반복 가능한 로컬 reference repository 관리 계층 구축]
   #bullet[`LanguageParser`·`Searcher` trait 기반 확장 경계 설계; Ubuntu·macOS 테스트, Rustfmt·Clippy -D warnings 및 MSRV 검증 포함 CI 운영]
   #bullet[Git revision 간 변경 파일을 분석해 함수·클래스·메서드 수준의 before/after structural migration pattern을 추출하는 실험적 분석 기능 구현]
 ]
 
 
-
-
-
 // ══════════════════════════════════════════════
-//  TECHNICAL EXPERTISE
+//  SELECTED CONTRIBUTION
+// ══════════════════════════════════════════════
+#section("Selected Contribution")
+
+#block(sticky: true)[
+  #grid(
+    columns: (1fr, auto),
+    gutter: 0pt,
+    [
+      #text(weight: "bold", size: 9.5pt, fill: dark, "MyDearest.exe")
+      #h(0.4em)
+      #text(size: 8.3pt, fill: muted, "· C++20 psychological-horror game")
+    ],
+    align(right,
+      link("https://store.steampowered.com/app/3671770/MyDearestexe/",
+        text(fill: accent, size: 7.5pt, "store.steampowered.com")))
+  )
+]
+#v(0.1cm)
+#bullet[C++20·Raylib 기반 가상 CPU VM 및 디스어셈블러를 활용하는 Steam 출시 프로젝트에서 코어 게임플레이, 런타임 최적화와 버그 수정에 기여]
+#bullet[한국어 현지화와 GLFW raw-key input 기반 2벨식 한글 조합기 구현]
+
+
 // ══════════════════════════════════════════════
 #section("Technical Expertise")
 
