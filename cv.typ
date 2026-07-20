@@ -189,7 +189,7 @@
   #v(0.1cm)
   #bullet[Radare2, r2ghidra, angr, CAPA, YARA, LIEF, Capstone, Volatility 3, Scapy, Qiling 등 50+ 보안 도구를 단일 MCP 인터페이스로 통합; MITRE ATT&CK 매핑 리포팅, 심볼릭 도달 가능성 분석, 퍼징 하네스 생성]
   #bullet[워크스페이스 경로 검증, 비-root Docker 격리, SAST, 시크릿 스캐닝, 의존성 감사로 구성된 보안 모델; 1,520개 유닛 테스트 통과, 코드 커버리지 82%]
-  #bullet[GitHub ★180+ 및 45개 공개 릴리스; AISecHub, SECFORCE, GensecAI 등 보안 큐레이션 채널에 소개]
+  #bullet[GitHub ★180+ 달성; Radare2 공식 프로젝트 계정(Mastodon)에 소개되었으며, AISecHub 「AI Security Tools — November 2025」 선정 및 SECFORCE, GensecAI 등 다수의 보안·개발자 커뮤니티를 통해 확산]
 ]
 
 
