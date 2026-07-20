@@ -206,17 +206,23 @@
 // ── fossil-mcp ─────────────────────────────────
 #project(
   title: "fossil-mcp",
-  subtitle: "Rust MCP server for implementation-level code search",
+  subtitle: "Rust MCP server for source-grounded implementation discovery",
   url: "github.com/sjkim1127/fossil-mcp",
-  tags: ("Rust", "tree-sitter", "SCIP", "SQLite", "rmcp"),
+  tags: ("Rust", "rmcp", "tree-sitter", "SCIP", "fastembed", "sqlite-vec", "SQLite", "git2", "Tokio"),
 )[
   #text(size: 8.8pt, fill: rgb("#334155"))[
-    공개 Git 저장소를 클론·인덱싱하여 AI 에이전트가 자연어로 정확한 구현 파일, 라인 범위, 심볼 시그니처, 1-hop 호출 관계를 탐색할 수 있게 하는 Rust MCP 서버. v0.1.0 공개 릴리스.
+    공개 오픈소스 저장소를 로컬에 클론·인덱싱하고, AI 에이전트가 자연어 질문으로 관련 구현의 정확한 파일, 심볼, 시그니처, 라인 범위와 주변 호출 관계를 탐색할 수 있게 하는 source-grounded MCP 서버.
   ]
   #v(0.1cm)
-  #bullet[tree-sitter 기반 Rust·Python·TypeScript/JS 심볼 추출; Rust 레포는 rust-analyzer SCIP 우선, 없으면 tree-sitter 폴백; per-repo SQLite 영구 인덱스]
-  #bullet[fossil-core·repo·indexer·search·server 5-crate 워크스페이스; `LanguageParser`·`Searcher` 트레이트 기반 플러그인 아키텍처로 언어 파서·검색 백엔드 교체 가능]
+  #bullet[fossil-core·repo·indexer·search·server 5-crate Rust 워크스페이스와 rmcp 기반 stdio MCP 서버 설계; Rust 2024 Edition, MSRV 1.88, Apache-2.0]
+  #bullet[tree-sitter 기반 Rust·Python·TypeScript/JS 심볼 및 호출 관계 추출; Rust 저장소는 rust-analyzer SCIP 우선 — 없으면 생성 시도 후 tree-sitter 폴백]
+  #bullet[BGE-small-en-v1.5 임베딩(384차원)과 sqlite-vec KNN 검색으로 semantic vector search 구현; 임베딩 결과 없을 경우 nucleo-matcher fuzzy symbol search 수행]
+  #bullet[함수·구조체·trait·클래스·interface·enum·module 단위 인덱스를 global SQLite store에 영속화; 검색 결과에 파일 경로·라인 범위·시그니처·1-hop calls/called-by 관계 제공]
+  #bullet[shallow clone, branch/tag 선택, stable repository ID, clone 재사용 및 5GB LRU cache eviction을 포함한 반복 가능한 로컬 reference repository 관리 계층 구축]
+  #bullet[`LanguageParser`·`Searcher` trait 기반 확장 경계 설계; Ubuntu·macOS 테스트, Rustfmt·Clippy -D warnings 및 MSRV 검증 포함 CI 운영]
+  #bullet[Git revision 간 변경 파일을 분석해 함수·클래스·메서드 수준의 before/after structural migration pattern을 추출하는 실험적 분석 기능 구현]
 ]
+
 
 
 // ══════════════════════════════════════════════
