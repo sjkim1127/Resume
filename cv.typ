@@ -143,18 +143,18 @@
 // ── Fission ────────────────────────────────────
 #project(
   title: "Fission",
-  subtitle: "Rust-native reverse engineering and decompilation workspace",
+  subtitle: "Rust-native reverse engineering and binary decompilation workspace",
   url: "github.com/sjkim1127/Fission",
-  tags: ("Rust", "Sleigh", "P-Code", "NIR/HIR", "Concolic Execution", "TTD", "Tauri"),
+  tags: ("Rust", "SLEIGH", "P-Code", "NIR/HIR", "CFG Structuring", "Concolic Execution", "TTD", "Dioxus", "GitHub Actions"),
 )[
   #text(size: 8.8pt, fill: rgb("#334155"))[
-    바이너리 로딩과 SLEIGH 기반 명령어 리프팅부터 IR 변환, 의미 분석, 제어 흐름 구조화, 의사코드 렌더링까지 전체 파이프라인을 Rust 네이티브로 직접 수행하는 리버스 엔지니어링 플랫폼.
+    바이너리 로딩과 SLEIGH 기반 명령어 리프팅부터 Fission-owned NIR/HIR, 의미 분석, 제어 흐름 구조화, 의사코드 렌더링까지 전체 디컴파일 파이프라인을 Rust로 구축하는 CLI-first 리버스 엔지니어링 시스템.
   ]
   #v(0.1cm)
-  #bullet[Ghidra Sleigh 명세로 명령어를 디코딩하고 Raw P-Code 생성; NIR → HIR → 제어 흐름 구조화 → 타입·데이터 흐름 복구 → 의사코드 렌더링으로 이어지는 독자 디컴파일 파이프라인 설계 및 단계별 구현]
-  #bullet[Pure-Rust P-Code 에뮬레이터, 실행 추적, Time-Travel Debugging, 심볼릭 오염 전파, 콘콜릭 경로 탐색 엔진; x86/x86-64 헤드리스 CLI 환경 중심]
-  #bullet[구현 누수와 벤치마크 편향 방지를 위해 Ghidra를 행동 참조 및 검증 오라클로만 활용; 파이프라인 단계별 추적 가능한 품질 게이트 수립]
-  #bullet[외부 보안 엔지니어링 팀으로부터 CLI 사용성과 Ghidra 대비 출력 품질에 대한 기술 평가를 받아 ELF/Mach-O 로딩 및 디컴파일 품질 격차를 식별하고, SLEIGH 기반 멀티아키텍처 파이프라인 개선에 반영]
+  #bullet[로더, 정적 분석, SLEIGH 프런트엔드, P-Code/NIR/HIR, 구조화, 렌더링, 자동화 및 동적 분석 계층으로 구성된 22-crate Rust 워크스페이스 설계]
+  #bullet[Ghidra의 38개 프로세서에 걸친 146개 SLEIGH specification variant를 파싱·컴파일해 결정적 산출물을 생성하는 Rust-native 프런트엔드 구축; 현재 실행 런타임과 품질 검증은 x86/x86-64에 집중]
+  #bullet[Pure-Rust P-Code 에뮬레이터, 명령어 실행 추적, Time-Travel Debugging, symbolic taint propagation 및 bounded concolic path exploration 구현]
+  #bullet[1,300개 이상의 테스트, 160-function golden corpus, 반복 실행 determinism 검사와 row-level benchmark telemetry를 기반으로 추적 가능한 품질 게이트 구축]
 ]
 
 
