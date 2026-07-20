@@ -135,6 +135,63 @@
 
 
 // ══════════════════════════════════════════════
+//  PROFESSIONAL EXPERIENCE
+// ══════════════════════════════════════════════
+#section("Professional Experience")
+
+// ── Independent OSS ────────────────────────────
+#grid(
+  columns: (1fr, auto),
+  gutter: 0pt,
+  [
+    #text(weight: "bold", size: 9.5pt, fill: dark, "Independent Open-Source Software Engineer")
+    #v(0.04cm)
+    #text(size: 8.3pt, fill: muted, "Independent  ·  Seoul, South Korea")
+  ],
+  align(right, text(fill: muted, size: 8pt, "2025.11 – Present")),
+)
+#v(0.1cm)
+#bullet[Fission, fission-benchmark, Reversecore MCP, fossil-mcp 등 리버스 엔지니어링·디컴파일러 시스템·프로그램 분석·AI 개발 도구를 독립적으로 설계·개발·배포·유지보수]
+#bullet[Rust 기반 디컴파일러 파이프라인, differential semantic evaluation infrastructure, AI 보안 분석 MCP 플랫폼 및 source-grounded implementation retrieval system 구축]
+#bullet[Semantic Versioning, GitHub Releases, 한·영 CHANGELOG, CI 품질·보안 게이트, output contract, 기여 가이드 및 maintainer checklist를 포함한 재현 가능한 프로젝트 운영 체계 구축]
+#bullet[Reversecore MCP GitHub ★180+ 달성 및 Radare2 공식 프로젝트 계정·AISecHub 소개; 외부 보안 엔지니어링 팀의 Fission 비교 평가와 기술 피드백을 아키텍처 및 품질 개선에 반영]
+#v(0.2cm)
+
+// ── Instructor ─────────────────────────────────
+#grid(
+  columns: (1fr, auto),
+  gutter: 0pt,
+  [
+    #text(weight: "bold", size: 9.5pt, fill: dark, "Software Engineering Instructor & Mentor")
+    #v(0.04cm)
+    #text(size: 8.3pt, fill: muted, "Freelance  ·  Seoul, South Korea  ·  Hybrid")
+  ],
+  align(right, text(fill: muted, size: 8pt, "2025.07 – Present")),
+)
+#v(0.1cm)
+#bullet[컴퓨터 과학 및 소프트웨어 개발 경험이 전혀 없던 입문자 2명을 대상으로 일대일 기술 교육 프로그램 설계·진행]
+#bullet[프로그래밍 문법을 넘어 요구사항 분석, 소프트웨어 아키텍처, 기술 의사결정 및 AI-assisted development workflow를 포함한 실전 중심 교육 제공]
+#bullet[교육 수료 후 한 명은 프리랜서 소프트웨어 개발자로 전환했으며, 다른 한 명은 습득한 기술을 활용해 자체 사업을 운영]
+#v(0.2cm)
+
+// ── Freelance SE ───────────────────────────────
+#grid(
+  columns: (1fr, auto),
+  gutter: 0pt,
+  [
+    #text(weight: "bold", size: 9.5pt, fill: dark, "Freelance Software Engineer")
+    #v(0.04cm)
+    #text(size: 8.3pt, fill: muted, "Self-employed  ·  Seoul, South Korea  ·  Remote")
+  ],
+  align(right, text(fill: muted, size: 8pt, "2025.03 – 2025.10")),
+)
+#v(0.1cm)
+#bullet[자동화 도구, 웹 크롤러, MCP 서버 및 AI 기반 웹 에이전트를 포함한 6개 이상의 클라이언트 프로젝트를 설계·개발·납품하고, 전체 리뷰에서 5.0/5.0 만족도 유지]
+#bullet[모호하고 비기술적인 고객 요구사항을 실행 가능한 기술 명세와 소프트웨어 구조로 변환하고, 기존 시스템 분석 또는 신규 아키텍처 설계를 통해 솔루션 구현]
+#bullet[요구사항 수집, 기술 범위 산정, 개발, 테스트, 배포 및 납품 후 지원까지 프로젝트 전체 수명주기 직접 담당]
+
+
+// ══════════════════════════════════════════════
 //  FEATURED SYSTEMS
 // ══════════════════════════════════════════════
 #section("Featured Systems")
@@ -225,12 +282,6 @@
 
 
 
-// ══════════════════════════════════════════════
-//  OPEN-SOURCE ENGINEERING
-// ══════════════════════════════════════════════
-#section("Open-Source Engineering")
-#bullet[오픈소스 시스템의 문제 정의, 아키텍처 설계, 구현, 테스트, 문서화, 사용자 이슈 대응 및 릴리스까지 전체 수명주기 독립 운영]
-#bullet[Semantic Versioning, CI 품질 게이트, 한·영 CHANGELOG와 릴리스 노트, 기여 가이드 및 Pull Request 리뷰 프로세스 구축]
 
 
 // ══════════════════════════════════════════════
