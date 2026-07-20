@@ -145,17 +145,19 @@
 #section("Professional Experience")
 
 // ── Independent OSS ────────────────────────────
-#grid(
-  columns: (1fr, auto),
-  gutter: 0pt,
-  [
-    #text(weight: "bold", size: 9.5pt, fill: dark, "Independent Open-Source Software Engineer")
-    #v(0.04cm)
-    #text(size: 8.3pt, fill: muted, "Independent  ·  Seoul, South Korea")
-  ],
-  align(right, text(fill: muted, size: 8pt, "2025.11 – Present")),
-)
-#v(0.1cm)
+#block(sticky: true)[
+  #grid(
+    columns: (1fr, auto),
+    gutter: 0pt,
+    [
+      #text(weight: "bold", size: 9.5pt, fill: dark, "Independent Open-Source Software Engineer")
+      #v(0.04cm)
+      #text(size: 8.3pt, fill: muted, "Independent  ·  Seoul, South Korea")
+    ],
+    align(right, text(fill: muted, size: 8pt, "2025.11 – Present")),
+  )
+  #v(0.1cm)
+]
 #bullet[Fission, fission-benchmark, Reversecore MCP, fossil-mcp 등 리버스 엔지니어링·디컴파일러 시스템·프로그램 분석·AI 개발 도구를 독립적으로 설계·개발·배포·유지보수]
 #bullet[프로젝트별 아키텍처 경계와 공개 output contract를 정의하고, 핵심 구현부터 테스트·벤치마크·CI·문서화·배포까지 전체 기술 수명주기를 직접 운영]
 #bullet[Semantic Versioning, GitHub Releases, 한·영 CHANGELOG, CI 품질·보안 게이트, 기여 가이드, Pull Request 리뷰 및 maintainer checklist를 포함한 오픈소스 운영 체계 구축]
@@ -163,38 +165,42 @@
 #v(0.2cm)
 
 // ── Instructor ─────────────────────────────────
-#grid(
-  columns: (1fr, auto),
-  gutter: 0pt,
-  [
-    #text(weight: "bold", size: 9.5pt, fill: dark, "Software Engineering Instructor & Mentor")
-    #v(0.04cm)
-    #text(size: 8.3pt, fill: muted, "Freelance  ·  Seoul, South Korea  ·  Hybrid")
-  ],
-  align(right, text(fill: muted, size: 8pt, "2025.07 – Present")),
-)
-#v(0.1cm)
+#block(sticky: true)[
+  #grid(
+    columns: (1fr, auto),
+    gutter: 0pt,
+    [
+      #text(weight: "bold", size: 9.5pt, fill: dark, "Software Engineering Instructor & Mentor")
+      #v(0.04cm)
+      #text(size: 8.3pt, fill: muted, "Freelance  ·  Seoul, South Korea  ·  Hybrid")
+    ],
+    align(right, text(fill: muted, size: 8pt, "2025.07 – Present")),
+  )
+  #v(0.1cm)
+]
 #bullet[컴퓨터 과학 및 소프트웨어 개발 경험이 없던 입문자 2명을 대상으로 유료 일대일 소프트웨어 엔지니어링 교육 프로그램을 직접 설계·운영하고, 크몽 공개 수강 리뷰에서 5.0/5.0 평가 확보]
 #bullet[프로그래밍 문법을 넘어 요구사항 분석, 소프트웨어 아키텍처, 기술 의사결정 및 AI-assisted development workflow를 포함한 실전 중심 교육 제공]
 #bullet[교육 참여자 중 한 명은 프리랜서 소프트웨어 개발자로 전환했으며, 다른 한 명은 습득한 기술을 활용해 자체 사업을 운영]
 #v(0.2cm)
 
 // ── Freelance SE ───────────────────────────────
-#grid(
-  columns: (1fr, auto),
-  gutter: 0pt,
-  [
-    #text(weight: "bold", size: 9.5pt, fill: dark, "Freelance Software Engineer")
-    #v(0.04cm)
-    #text(size: 8.3pt, fill: muted)[
-      Self-employed  ·  Seoul, South Korea  ·  Remote
-      #h(0.4em)·#h(0.4em)
-      #link("https://kmong.com/@StackOverflow")[#text(fill: accent, size: 8.3pt, "Kmong profile")]
-    ]
-  ],
-  align(right, text(fill: muted, size: 8pt, "2025.03 – 2025.10")),
-)
-#v(0.1cm)
+#block(sticky: true)[
+  #grid(
+    columns: (1fr, auto),
+    gutter: 0pt,
+    [
+      #text(weight: "bold", size: 9.5pt, fill: dark, "Freelance Software Engineer")
+      #v(0.04cm)
+      #text(size: 8.3pt, fill: muted)[
+        Self-employed  ·  Seoul, South Korea  ·  Remote
+        #h(0.4em)·#h(0.4em)
+        #link("https://kmong.com/@StackOverflow")[#text(fill: accent, size: 8.3pt, "Kmong profile")]
+      ]
+    ],
+    align(right, text(fill: muted, size: 8pt, "2025.03 – 2025.10")),
+  )
+  #v(0.1cm)
+]
 #bullet[크몽을 포함한 프리랜서 채널을 통해 자동화 도구, 웹 크롤러, 주문형 프로그램, MCP 서버 및 AI 기반 웹 에이전트를 개발·납품; 크몽 프로필 기준 총 10건의 유료 작업을 완료하고, 공개 고객 리뷰 6건 모두 5.0/5.0 및 만족도 100% 기록]
 #bullet[모호하고 비기술적인 고객 요구사항을 실행 가능한 기술 명세와 소프트웨어 구조로 전환하고, 기존 시스템 분석 또는 신규 아키텍처 설계를 통해 맞춤형 솔루션 구현]
 #bullet[초기 요청을 그대로 구현하는 데 그치지 않고 고객의 실제 업무 흐름을 분석해 누락된 기능과 개선 방향을 제안하며, 요구사항 수집부터 개발, 테스트, 납품 및 사후 지원까지 전체 수명주기 직접 담당]
@@ -307,12 +313,12 @@
     ],
     align(right,
       link("https://store.steampowered.com/app/3671770/MyDearestexe/",
-        text(fill: accent, size: 7.5pt, "store.steampowered.com")))
+        text(fill: accent, size: 7.5pt, "Steam")))
   )
 ]
 #v(0.1cm)
 #bullet[C++20·Raylib 기반 가상 CPU VM 및 디스어셈블러를 활용하는 Steam 출시 프로젝트에서 코어 게임플레이, 런타임 최적화와 버그 수정에 기여]
-#bullet[한국어 현지화와 GLFW raw-key input 기반 2벨식 한글 조합기 구현]
+#bullet[한국어 현지화와 GLFW raw-key input 기반 2벌식 한글 조합기 구현]
 
 
 // ══════════════════════════════════════════════
