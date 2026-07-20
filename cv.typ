@@ -163,17 +163,20 @@
   title: "fission-benchmark",
   subtitle: "Reproducible evaluation infrastructure for decompiler correctness",
   url: "github.com/sjkim1127/fission-benchmark",
-  tags: ("Python", "Rust", "Docker", "Next.js", "GitHub Actions"),
+  tags: ("Python", "Docker", "FastAPI", "httpx", "GitHub Actions", "Vercel", "Differential Testing"),
 )[
   #text(size: 8.8pt, fill: rgb("#334155"))[
-    Fission, Ghidra, Radare2+r2ghidra, angr, Snowman, rev.ng, Boomerang, Reko 등 8개 디컴파일러를 동일한 조건에서 비교·평가하는 독립 벤치마크 인프라.
+    디컴파일러가 반환한 코드의 표면적 유사도가 아니라, 동일 함수 경계와 원본 바이너리 대비 의미 보존 여부를 검증하기 위한 재현 가능한 평가 인프라.
     라이브 대시보드: #link("https://fission-benchmark.vercel.app")[fission-benchmark.vercel.app]
   ]
   #v(0.1cm)
-  #bullet[각 디컴파일러를 격리된 Docker 컨테이너로 실행, 균일한 HTTP API를 통해 병렬 요청 처리; 원본 C 소스와 컴파일 메타데이터를 참조 산출물로 삼아 구조·가독성·의미 보존 지표를 계산하고 디컴파일러별 비교 리포트 생성]
-  #bullet[함수 단위 Train/Holdout 분리(고정 시드), 최적화 수준별 교차 컴파일(gcc -O0·-O2), 멀티 디컴파일러 비교를 통해 평가 누수와 벤치마크 편향 완화]
-  #bullet[`valid` / `publishable` 2단계 결과 검증 게이트; 공식 평가 결과만 대시보드에 게시해 실험 결과의 추적성과 신뢰성 확보]
+  #bullet[Fission, Ghidra, Boomerang, Radare2+r2ghidra, angr, Snowman, rev.ng, Reko, RetDec을 독립 Docker 서비스와 균일한 HTTP API로 구성하고, 바이너리·함수 주소 단위 요청을 비동기 병렬 실행하는 9-decompiler adapter matrix 구축]
+  #bullet[원본 PE 바이너리를 Wine 환경에 매핑하고 함수 RVA를 직접 호출하는 differential semantic oracle을 구현해, 재컴파일된 디컴파일 결과와 테스트 케이스별 동작을 비교]
+  #bullet[direct function · boundary mismatch · whole-program output · adapter/compile/runtime error를 분리하는 함수 경계 검증 및 fail-taxonomy 체계 설계]
+  #bullet[고정 시드 dev/holdout 분리, compiler·optimization 교차 평가, corpus manifest·oracle evidence·result envelope SHA-256 연결 및 overfitting report를 요구하는 publication gate 구축]
+  #bullet[36개 함수·6개 compiler/optimization variant로 구성된 432-row 공식 core matrix를 실행하고, dev·holdout·oracle·provenance 검증을 모두 통과한 publishable benchmark artifact 생성]
 ]
+
 
 
 // ── Reversecore_MCP ────────────────────────────
