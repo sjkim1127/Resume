@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — Resume (EN)  v3
+//  Sung Joo Kim — Resume (EN)  v4
 //  Reverse Engineering · Decompiler Systems · Program Analysis · Systems Engineering
 // ─────────────────────────────────────────────
 
@@ -187,17 +187,17 @@
 ]
 
 #project(
-  title: "fossil-mcp",
-  subtitle: "Rust MCP server for source-grounded implementation discovery",
-  url: "github.com/sjkim1127/fossil-mcp",
-  tags: ("Rust", "rmcp", "tree-sitter", "SCIP", "fastembed", "sqlite-vec", "SQLite"),
+  title: "Dioxuscut",
+  subtitle: "Browser-free programmatic video rendering framework in Rust",
+  url: "github.com/sjkim1127/Dioxuscut",
+  tags: ("Rust", "Dioxus", "Scene Graph", "tiny-skia", "wgpu", "FFmpeg", "Taffy", "Media Pipeline"),
 )[
   #text(size: 8.8pt, fill: rgb("#334155"))[
-    Source-grounded code-retrieval system that clones and indexes public repositories locally so AI agents can recover exact files, symbols, signatures, line ranges, and neighboring call relationships.
+    Rust-native framework for generating video and motion graphics without a browser, spanning a native Scene IR, rasterization, media decoding, audio mixing, and encoding in one pipeline.
   ]
   #v(0.1cm)
-  #bullet[Extracted symbols and call relationships with tree-sitter and rust-analyzer SCIP; combined BGE embeddings + sqlite-vec KNN with fuzzy symbol search in a single retrieval pipeline]
-  #bullet[Designed a 5-crate Rust workspace with persistent SQLite indexes, stable repository identity, clone reuse/LRU caching, and `LanguageParser`/`Searcher` extension boundaries]
+  #bullet[Built a native scene graph, tiny-skia CPU rasterizer, and experimental wgpu GPU renderer; connected bounded-memory parallel frame rendering to an FFmpeg stdin encoding pipeline supporting H.264/H.265/VP9/AV1/ProRes/GIF and still-image output]
+  #bullet[Implemented Dioxus VirtualDom mutation and CSS-subset translation into native Scene IR through Taffy block/Flexbox/Grid layout; shared one composition contract across CLI export and Player/Studio preview, with local video decoding and multi-track audio mixing]
 ]
 
 // ══════════════════════════════════════════════
@@ -218,7 +218,7 @@
   )
   #v(0.1cm)
 ]
-#bullet[Own architecture, core implementation, testing, benchmarking, CI, documentation, and releases for Fission, fission-benchmark, Reversecore MCP, and fossil-mcp]
+#bullet[Own architecture, core implementation, testing, benchmarking, CI, documentation, and releases for Fission, fission-benchmark, Reversecore MCP, and Dioxuscut]
 #bullet[Use ADRs, public/output contracts, quality gates, and release-promotion boundaries; document and revert approaches that regress measured output rather than preserving them as sunk work]
 #bullet[Maintain open-source repositories with Semantic Versioning, GitHub Releases, contribution/review guides, security policy, and staged CI gates]
 #v(0.2cm)
