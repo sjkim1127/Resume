@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — Resume  v6
+//  Sung Joo Kim — Resume  v7
 //  Reverse Engineering · Decompiler Systems · Program Analysis · Systems Engineering
 // ─────────────────────────────────────────────
 
@@ -173,18 +173,19 @@
 
 #project(
   title: "Reversecore_MCP",
-  subtitle: "AI-native reverse engineering and security analysis MCP platform",
+  subtitle: "Security-first MCP platform for AI-driven reverse engineering",
   url: "github.com/sjkim1127/Reversecore_MCP",
   bdg: "★ 180+",
   tags: ("Python", "FastMCP", "Radare2", "angr", "YARA", "LIEF", "Volatility 3", "Docker"),
 )[
   #text(size: 8.8pt, fill: rgb("#334155"))[
-    Radare2, r2ghidra, angr, CAPA, YARA, LIEF, Volatility 3 등 보안 분석 엔진을 AI agent가 하나의 MCP 인터페이스에서 사용할 수 있도록 통합한 분석 플랫폼.
+    Radare2, r2ghidra, angr, CAPA, YARA, LIEF, Volatility 3 등 보안 분석 엔진을 AI agent가 하나의 MCP 인터페이스에서 호출할 수 있도록 통합한 security-first 분석 플랫폼.
   ]
   #v(0.1cm)
-  #bullet[정적 분석·디컴파일·악성코드 트리아지·SAST·메모리/디스크/네트워크 포렌식을 포괄하는 100+ MCP operation과 비동기 장기 작업·분석 메모리·증거 분류 계층을 설계]
-  #bullet[shell-free execution, workspace path isolation, non-root Docker 및 CPU/메모리/PID/network 제한을 적용하고 1,500+ tests와 보안 CI를 운영]
-  #bullet[GitHub ★180+ 달성 및 Radare2 공식 프로젝트 계정·AISecHub 소개]
+  #bullet[정적 분석·디컴파일·악성코드 트리아지·취약점 연구·SAST·메모리/디스크/네트워크 포렌식을 포괄하는 120개 typed MCP tool, 22개 guided analysis prompt, 11개 URI resource를 하나의 async FastMCP 서버에 통합]
+  #bullet[Radare2 connection pool, SQLite 분석 메모리, Redis/arq task queue, SHA-256 result cache, OBSERVED/INFERRED/POSSIBLE evidence engine 및 retry/circuit-breaker/timeout resilience 계층을 포함한 공통 분석 인프라 설계]
+  #bullet[shell-free execution, TOCTOU·symlink-aware path validation, non-root Docker 및 CPU/메모리/PID/network 제한을 적용; 1,957 tests, 87% coverage와 security-focused CI를 유지하고 PyPI·GHCR로 배포]
+  #bullet[GitHub ★180+ 및 18 forks; Radare2 공식 프로젝트 계정·AISecHub 소개, SafeSkill security scan 93/100 Verified Safe]
 ]
 
 #project(
