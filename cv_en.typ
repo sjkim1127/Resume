@@ -335,5 +335,5 @@
   text(weight: "semibold", size: 8.3pt, fill: dark, "Korean"),
   text(size: 8.3pt, fill: muted, "Native"),
   text(weight: "semibold", size: 8.3pt, fill: dark, "English"),
-  text(size: 8.3pt, fill: muted, "Professional working proficiency"),
+  text(size: 8.3pt, fill: muted, "Technical reading/writing proficiency; limited spoken English"),
 )
