@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — Resume  v8
+//  Sung Joo Kim — Resume  v9
 //  Reverse Engineering · Decompiler Systems · Program Analysis · Systems Engineering
 // ─────────────────────────────────────────────
 
@@ -158,17 +158,17 @@
 
 #project(
   title: "fission-benchmark",
-  subtitle: "Reproducible multi-decompiler evaluation and publication infrastructure",
+  subtitle: "Measurement architecture for reproducible decompiler evaluation",
   url: "github.com/fission-systems/fission-benchmark",
-  tags: ("Python", "Docker", "FastAPI", "Differential Testing", "Holdout Evaluation", "GitHub Actions"),
+  tags: ("Python", "Docker", "FastAPI", "Semantic Oracle", "Differential Testing", "Holdout Evaluation", "Reproducibility"),
 )[
   #text(size: 8.8pt, fill: rgb("#334155"))[
-    Fission, Ghidra, angr 등 다수 디컴파일러를 동일한 함수 경계·corpus·provenance 조건에서 비교하고, 개발 결과와 공개 가능한 benchmark evidence를 분리하는 재현 가능한 평가 인프라.
+    다수 디컴파일러를 동일한 함수 경계·실행 oracle·corpus·provenance 계약 아래 비교하고, ranking evidence와 진단 지표를 분리하는 재현 가능한 measurement system.
   ]
   #v(0.1cm)
-  #bullet[9개 디컴파일러를 격리된 Docker adapter와 균일한 HTTP API 뒤에 배치하고, 함수 단위 병렬 실행·실패 taxonomy·same-function 검증·compile/readability/latency 진단을 하나의 측정 파이프라인으로 통합]
-  #bullet[fixed-seed 80/20 dev/holdout split, cross-compiler·optimization 평가, multi-decompiler consensus 및 provenance 검증을 사용해 개발 corpus 과적합과 harness 오류를 분리]
-  #bullet[`valid`와 `publishable`을 분리한 publication gate를 설계해 smoke/local 결과가 공식 ranking을 오염시키지 않도록 하고, official run에만 holdout·oracle·provenance evidence를 요구]
+  #bullet[9개 디컴파일러를 격리된 Docker/FastAPI adapter 뒤에 통합하고 `(binary, address)` 단위 same-function contract를 강제; original-binary semantic execution을 유일한 ranking axis로 사용하며 coverage·boundary failure·failure taxonomy는 별도 진단으로 보고]
+  #bullet[smoke·core C/PE·optimization cliff·C++·Rust·Go·multi-ISA·full-matrix profile과 deterministic 80/20 dev/holdout을 운영하고, Ghidra 대비 decode·assembly·P-Code·CFG·function-discovery layered parity 및 measurement-health gate로 harness와 decompiler regression을 구분]
+  #bullet[official run만 fail-closed publication gate를 통과하도록 oracle·holdout·provenance·measurement-health evidence를 검증하고, rows·binaries·preprocessed source·source CFG를 SHA-256 manifest로 묶은 release eval-kit을 생성; 별도 DecBench-scale track에서 34,097 resolved functions를 non-ranking 평가]
 ]
 
 #project(
