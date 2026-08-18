@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — Resume (EN)  v1
-//  Reverse Engineering · Decompiler Systems · Systems Tooling · AI-Native Security
+//  Sung Joo Kim — Resume (EN)  v2
+//  Reverse Engineering · Decompiler Systems · Program Analysis · Systems Engineering
 // ─────────────────────────────────────────────
 
 #set document(title: "Sung Joo Kim — Resume", author: "Sung Joo Kim")
@@ -20,7 +20,6 @@
 
 #set par(leading: 0.62em)
 
-// ── Palette ────────────────────────────────────
 #let accent     = rgb("#059669")
 #let accent-dim = rgb("#ecfdf5")
 #let muted      = rgb("#64748b")
@@ -29,7 +28,6 @@
 #let star-bg    = rgb("#fef9c3")
 #let star-fg    = rgb("#92400e")
 
-// ── Primitives ─────────────────────────────────
 #let hrule = line(length: 100%, stroke: 0.35pt + divider)
 
 #let section(title) = {
@@ -76,7 +74,6 @@
   v(0.08cm)
 }
 
-// ── Project block ──────────────────────────────
 #let project(title: "", subtitle: "", url: "", bdg: "", tags: (), body) = {
   block(sticky: true)[
     #grid(
@@ -99,7 +96,6 @@
   v(0.22cm)
 }
 
-
 // ══════════════════════════════════════════════
 //  HEADER
 // ══════════════════════════════════════════════
@@ -108,7 +104,7 @@
   #v(0.12cm)
   #text(
     size: 8.8pt, weight: "semibold", fill: rgb("#334155"),
-    "Reverse Engineering  ·  Decompiler Systems  ·  Systems Tooling  ·  AI-Native Security"
+    "Reverse Engineering  ·  Decompiler Systems  ·  Program Analysis  ·  Systems Engineering"
   )
   #v(0.05cm)
   #text(size: 8.5pt, fill: muted, "Seoul, South Korea")
@@ -126,31 +122,94 @@
 #v(0.1cm)
 #hrule
 
-
 // ══════════════════════════════════════════════
 //  PROFESSIONAL SUMMARY
 // ══════════════════════════════════════════════
 #section("Professional Summary")
 #text(size: 9pt, fill: rgb("#334155"))[
-  I build system tools that transform low-level program behavior into structured, traceable analysis artifacts.
-  My work spans a Rust-native decompiler and reverse-engineering workspace, reproducible evaluation infrastructure, and an MCP server for AI-driven security analysis.
-  I place strong emphasis on decompiler correctness, binary semantics recovery, reproducible evaluation, and clean architectural boundaries.
-  I have also completed 10 paid freelance engagements across automation, MCP, and AI web agents, and have delivered hands-on software engineering instruction to non-technical learners.
+  I design and build systems that recover low-level program semantics into structured, verifiable analysis artifacts.
+  My primary project, Fission, is a Rust-native decompiler spanning SLEIGH lifting, owned IR/midend layers, CFG structuring, type recovery, and execution-based semantic verification.
+  I prioritize correctness, reproducible evaluation, explicit ownership boundaries, and measured quality improvements over feature count.
 ]
 
+// ══════════════════════════════════════════════
+//  FEATURED SYSTEMS
+// ══════════════════════════════════════════════
+#section("Featured Systems")
+
+#project(
+  title: "Fission",
+  subtitle: "Rust-native decompiler and program-analysis framework",
+  url: "github.com/fission-systems/Fission",
+  tags: ("Rust", "SLEIGH", "P-Code", "NIR/HIR", "CFG Structuring", "Program Analysis", "Emulation", "Differential Testing"),
+)[
+  #text(size: 8.8pt, fill: rgb("#334155"))[
+    A Rust-native decompiler and reverse-engineering workspace that owns the pipeline after Ghidra-style SLEIGH lifting: IR, midend, control-flow structuring, type recovery, rendering, and correctness gates.
+  ]
+  #v(0.1cm)
+  #bullet[Designed a 27-crate Rust workspace with explicit ownership boundaries across loader → SLEIGH/P-Code frontend → NIR/PreHIR/HIR → normalization/structuring → decompiler output, plus emulator, solver, DIR, and analysis-backend layers]
+  #bullet[Implemented three CFG-structuring strategies — Ghidra-style CollapseStructure rules, angr/Phoenix schema match-and-fold, and DREAM reaching conditions — over a shared live shrinking `CollapseGraph`, selecting the best candidate per function using raw/normalized/post-layout quality comparison]
+  #bullet[On the DecBench sample set, decompiled all 224 binaries / 250 functions and reduced explicit gotos from v0.1.9 to v0.2.x by 2,089→621 (-70.3%) in NIR and 1,983→621 (-68.7%) in HIR; on 204 functions shared with Ghidra and angr: Fission 597 / Ghidra 691 / angr 420]
+  #bullet[Built an execution-differential correctness tier that evaluates decompiled bodies against the same machine code under `fission-emulator`, backed by per-file regression gates, 2,500+ workspace tests, and sabotage-based checks for semantic regressions]
+  #bullet[Made 125,369 SLEIGH constructor templates across 133 real language variants runtime-reachable and integrated FID-based library identification, large type/signature corpora, ordinal resolution, and BSim-inspired structural function similarity]
+]
+
+#project(
+  title: "fission-benchmark",
+  subtitle: "Reproducible multi-decompiler evaluation and publication infrastructure",
+  url: "github.com/fission-systems/fission-benchmark",
+  tags: ("Python", "Docker", "FastAPI", "Differential Testing", "Holdout Evaluation", "GitHub Actions"),
+)[
+  #text(size: 8.8pt, fill: rgb("#334155"))[
+    Reproducible infrastructure for comparing Fission, Ghidra, angr, and other decompilers under the same function-boundary, corpus, and provenance conditions while separating development measurements from publishable evidence.
+  ]
+  #v(0.1cm)
+  #bullet[Unified nine decompilers behind isolated Docker adapters and a common HTTP API; combined parallel function-level execution, failure taxonomy, same-function validation, and compile/readability/latency diagnostics in one measurement pipeline]
+  #bullet[Designed fixed-seed 80/20 dev/holdout evaluation with cross-compiler/optimization coverage, multi-decompiler consensus, and provenance checks to separate overfitting and harness defects from decompiler-quality gaps]
+  #bullet[Separated `valid` from `publishable` runs so smoke/local measurements cannot contaminate official rankings; official publication requires linked holdout, oracle, overfitting, and provenance evidence]
+]
+
+#project(
+  title: "Reversecore_MCP",
+  subtitle: "AI-native reverse engineering and security analysis MCP platform",
+  url: "github.com/sjkim1127/Reversecore_MCP",
+  bdg: "★ 180+",
+  tags: ("Python", "FastMCP", "Radare2", "angr", "YARA", "LIEF", "Volatility 3", "Docker"),
+)[
+  #text(size: 8.8pt, fill: rgb("#334155"))[
+    Security-analysis platform exposing Radare2, r2ghidra, angr, CAPA, YARA, LIEF, Volatility 3, and related engines to AI agents through a unified MCP interface.
+  ]
+  #v(0.1cm)
+  #bullet[Designed 100+ MCP operations spanning static analysis, decompilation, malware triage, SAST, and memory/disk/network forensics, with async long-running jobs, analysis memory, and evidence classification]
+  #bullet[Enforced shell-free execution, workspace path isolation, non-root Docker, and CPU/memory/PID/network limits; maintained 1,500+ tests and security-focused CI]
+  #bullet[Reached GitHub ★180+ and was featured by the official Radare2 project account and AISecHub]
+]
+
+#project(
+  title: "fossil-mcp",
+  subtitle: "Rust MCP server for source-grounded implementation discovery",
+  url: "github.com/sjkim1127/fossil-mcp",
+  tags: ("Rust", "rmcp", "tree-sitter", "SCIP", "fastembed", "sqlite-vec", "SQLite"),
+)[
+  #text(size: 8.8pt, fill: rgb("#334155"))[
+    Source-grounded code-retrieval system that clones and indexes public repositories locally so AI agents can recover exact files, symbols, signatures, line ranges, and neighboring call relationships.
+  ]
+  #v(0.1cm)
+  #bullet[Extracted symbols and call relationships with tree-sitter and rust-analyzer SCIP; combined BGE embeddings + sqlite-vec KNN with fuzzy symbol search in a single retrieval pipeline]
+  #bullet[Designed a 5-crate Rust workspace with persistent SQLite indexes, stable repository identity, clone reuse/LRU caching, and `LanguageParser`/`Searcher` extension boundaries]
+]
 
 // ══════════════════════════════════════════════
 //  PROFESSIONAL EXPERIENCE
 // ══════════════════════════════════════════════
 #section("Professional Experience")
 
-// ── Independent OSS ────────────────────────────
 #block(sticky: true)[
   #grid(
     columns: (1fr, auto),
     gutter: 0pt,
     [
-      #text(weight: "bold", size: 9.5pt, fill: dark, "Independent Open-Source Software Engineer")
+      #text(weight: "bold", size: 9.5pt, fill: dark, "Independent Software Engineer — Open Source")
       #v(0.04cm)
       #text(size: 8.3pt, fill: muted, "Independent  ·  Seoul, South Korea")
     ],
@@ -158,32 +217,11 @@
   )
   #v(0.1cm)
 ]
-#bullet[Independently designed, developed, deployed, and maintained Fission, fission-benchmark, Reversecore MCP, and fossil-mcp — covering reverse engineering, decompiler systems, program analysis, and AI developer tooling]
-#bullet[Defined per-project architecture boundaries, public interfaces, and output contracts; owned the full technical lifecycle from core implementation through testing, benchmarking, CI, documentation, and release]
-#bullet[Established open-source operating practices including Semantic Versioning, GitHub Releases, bilingual CHANGELOGs, CI quality/security gates, contribution guides, PR review, and maintainer checklists]
-#bullet[Reversecore MCP reached GitHub ★180+ and was featured by the Radare2 official project account and AISecHub; incorporated external security-engineering feedback from a Fission–Ghidra comparative evaluation into loader, SLEIGH runtime, and decompilation-quality improvements]
+#bullet[Own architecture, core implementation, testing, benchmarking, CI, documentation, and releases for Fission, fission-benchmark, Reversecore MCP, and fossil-mcp]
+#bullet[Use ADRs, public/output contracts, quality gates, and release-promotion boundaries; document and revert approaches that regress measured output rather than preserving them as sunk work]
+#bullet[Maintain open-source repositories with Semantic Versioning, GitHub Releases, contribution/review guides, security policy, and staged CI gates]
 #v(0.2cm)
 
-// ── Instructor ─────────────────────────────────
-#block(sticky: true)[
-  #grid(
-    columns: (1fr, auto),
-    gutter: 0pt,
-    [
-      #text(weight: "bold", size: 9.5pt, fill: dark, "Software Engineering Instructor & Mentor")
-      #v(0.04cm)
-      #text(size: 8.3pt, fill: muted, "Freelance  ·  Seoul, South Korea  ·  Hybrid")
-    ],
-    align(right, text(fill: muted, size: 8pt, "Jul 2025 – Present")),
-  )
-  #v(0.1cm)
-]
-#bullet[Designed and delivered a paid one-on-one software engineering program for two learners with no prior CS or development background; received a 5.0/5.0 rating on public Kmong course reviews]
-#bullet[Taught practical software thinking beyond syntax — requirements analysis, software architecture, technical decision-making, and AI-assisted development workflows]
-#bullet[One participant transitioned to freelance software development; the other applied their skills to launch their own business]
-#v(0.2cm)
-
-// ── Freelance SE ───────────────────────────────
 #block(sticky: true)[
   #grid(
     columns: (1fr, auto),
@@ -201,100 +239,24 @@
   )
   #v(0.1cm)
 ]
-#bullet[Delivered automation tools, web crawlers, custom programs, MCP servers, and AI-driven web agents via Kmong and other freelance channels; completed 10 paid engagements with 6 public client reviews all at 5.0/5.0 and 100% satisfaction]
-#bullet[Translated ambiguous, non-technical client requirements into executable specifications and software structures; implemented tailored solutions through existing-system analysis or fresh architectural design]
-#bullet[Proactively analyzed clients' actual workflows to surface missing features and improvement opportunities rather than implementing requests literally; owned the full project lifecycle from requirements through development, testing, delivery, and post-delivery support]
-#bullet[Operated short iteration cycles to handle urgent fixes and shifting requirements — including same-day delivery cases — and consistently earned top ratings on output quality, communication, and responsiveness]
+#bullet[Delivered 10 paid engagements across automation tools, web crawlers, custom software, MCP servers, and AI-driven web agents; all 6 public client reviews were 5.0/5.0]
+#bullet[Translated non-technical requirements into executable specifications and system designs, owning delivery from requirements through implementation, testing, deployment, and support]
+#v(0.2cm)
 
-
-// ══════════════════════════════════════════════
-//  FEATURED SYSTEMS
-// ══════════════════════════════════════════════
-#section("Featured Systems")
-
-
-// ── Fission ────────────────────────────────────
-#project(
-  title: "Fission",
-  subtitle: "Rust-native decompiler, AI TUI, and reverse-engineering workspace",
-  url: "github.com/sjkim1127/Fission",
-  tags: ("Rust", "SLEIGH", "P-Code", "NIR/HIR", "Ratatui", "Agent Tool Calling", "Concolic Execution", "TTD", "GitHub Actions"),
-)[
-  #text(size: 8.8pt, fill: rgb("#334155"))[
-    A CLI-first reverse-engineering system built entirely in Rust — from binary loading and SLEIGH-based instruction lifting through Fission-owned NIR/HIR, semantic analysis, control-flow structuring, and pseudocode rendering — with a built-in AI agent layer for interactive exploration and analysis.
-  ]
+#block(sticky: true)[
+  #grid(
+    columns: (1fr, auto),
+    gutter: 0pt,
+    [
+      #text(weight: "bold", size: 9.5pt, fill: dark, "Software Engineering Instructor & Mentor")
+      #v(0.04cm)
+      #text(size: 8.3pt, fill: muted, "Freelance  ·  Seoul, South Korea  ·  Hybrid")
+    ],
+    align(right, text(fill: muted, size: 8pt, "Jul 2025 – Present")),
+  )
   #v(0.1cm)
-  #bullet[Designed a 22-crate modular Rust workspace covering loader, static analysis, SLEIGH frontend, P-Code/NIR/HIR, structuring, rendering, automation, and dynamic analysis layers]
-  #bullet[Built a Rust-native SLEIGH frontend that parses and compiles 146 specification variants across Ghidra's 38 processor families into deterministic artifacts; execution runtime and quality validation focused on x86/x86-64]
-  #bullet[Developed a Ratatui-based AI TUI — streaming chat, disassembly/decompilation Code Explorer, session persistence, runtime provider/model switching, and analysis report generation unified in a single terminal workflow]
-  #bullet[Implemented a multi-provider AI layer (Codex/ChatGPT, GitHub Copilot, OpenAI-compatible, Ollama) with a recursive tool-calling loop; ships 14 Fission-native analysis tools including disassembly, decompilation, xrefs, call graph, Raw P-Code, and annotation]
-  #bullet[Implemented source-grounded agent context management with binary snapshots, function/address/pseudocode focus state, tool-output capping, and conversation history compaction]
-  #bullet[Implemented a Pure-Rust P-Code emulator, Time-Travel Debugging, symbolic taint propagation, and bounded concolic path exploration; quality gate built on 1,300+ tests, a 160-function golden corpus, and repetitive-run determinism checks]
 ]
-
-
-// ── fission-benchmark ──────────────────────────
-#project(
-  title: "fission-benchmark",
-  subtitle: "Reproducible evaluation infrastructure for decompiler correctness",
-  url: "github.com/sjkim1127/fission-benchmark",
-  tags: ("Python", "Docker", "FastAPI", "httpx", "GitHub Actions", "Vercel", "Differential Testing"),
-)[
-  #text(size: 8.8pt, fill: rgb("#334155"))[
-    Reproducible evaluation infrastructure that verifies semantic preservation against the original binary — not surface-level textual similarity of decompiler output.
-    Live dashboard: #link("https://fission-benchmark.vercel.app")[fission-benchmark.vercel.app]
-  ]
-  #v(0.1cm)
-  #bullet[Built a 9-decompiler adapter matrix (Fission, Ghidra, Boomerang, Radare2+r2ghidra, angr, Snowman, rev.ng, Reko, RetDec) as independent Docker services behind a uniform HTTP API, with async parallel per-binary/per-function dispatch]
-  #bullet[Implemented a differential semantic oracle that maps original PE binaries into Wine, directly calls function RVAs, and compares recompiled decompilation output against per-test-case execution behavior]
-  #bullet[Designed a function-boundary validation and fail-taxonomy system separating direct-function, boundary-mismatch, whole-program-output, and adapter/compile/runtime error classes]
-  #bullet[Built a publication gate requiring fixed-seed dev/holdout splits, compiler/optimization-combination cross-evaluation, SHA-256-chained corpus manifest/oracle evidence/result envelopes, and an overfitting report]
-  #bullet[Executed a 432-result official core matrix (36 functions × 6 compiler/optimization combinations) and produced publishable benchmark artifacts passing all dev, holdout, oracle, and provenance checks]
-]
-
-
-
-// ── Reversecore_MCP ────────────────────────────
-#project(
-  title: "Reversecore_MCP",
-  subtitle: "AI-native reverse engineering and security analysis MCP platform",
-  url: "github.com/sjkim1127/Reversecore_MCP",
-  bdg: "★ 180+",
-  tags: ("Python", "FastMCP", "Radare2", "r2ghidra", "angr", "YARA", "LIEF", "Volatility 3", "Docker", "Redis", "SQLite"),
-)[
-  #text(size: 8.8pt, fill: rgb("#334155"))[
-    A Python-based security analysis platform that exposes Radare2, r2ghidra, angr, CAPA, YARA, LIEF, Volatility 3, Scapy, and other analysis engines to AI agents via natural-language workflows.
-  ]
-  #v(0.1cm)
-  #bullet[Exposes 100+ MCP operations (analysis tasks) covering static analysis, decompilation, malware triage, vulnerability research, SAST, and memory/disk/network forensics via a plugin-based FastMCP server]
-  #bullet[Designed a modular server architecture with a Radare2 connection pool, async SQLite analysis memory, Redis/arq long-running task queue, execution metrics, and an OBSERVED/INFERRED/POSSIBLE evidence classification layer]
-  #bullet[Orchestrates unstable or long-running external analysis tools reliably via async subprocess streaming, bounded output capture, file-size-driven dynamic timeouts, process reaping, and error isolation]
-  #bullet[Security boundary enforced by workspace path isolation (post-resolve validation), shell-free argument execution, non-root Docker, and network/CPU/memory/PID limits with security regression tests]
-  #bullet[1,500+ automated tests, Python 3.10–3.12 matrix, 80% minimum coverage gate; CI security pipeline with Gitleaks, Bandit, pip-audit, and Trivy]
-]
-
-
-
-// ── fossil-mcp ─────────────────────────────────
-#project(
-  title: "fossil-mcp",
-  subtitle: "Rust MCP server for source-grounded implementation discovery",
-  url: "github.com/sjkim1127/fossil-mcp",
-  tags: ("Rust", "rmcp", "tree-sitter", "SCIP", "fastembed", "sqlite-vec", "SQLite", "git2", "Tokio"),
-)[
-  #text(size: 8.8pt, fill: rgb("#334155"))[
-    A source-grounded MCP server that clones and indexes public open-source repositories locally, enabling AI agents to retrieve the exact file, symbol, signature, line range, and neighboring call relationships for any implementation via natural-language queries.
-  ]
-  #v(0.1cm)
-  #bullet[Designed a 5-crate Rust workspace (fossil-core/repo/indexer/search/server) with an rmcp-based stdio MCP server; Rust 2024 Edition, MSRV 1.88, Apache-2.0]
-  #bullet[Extracts Rust/Python/TypeScript/JS symbols and call relationships via tree-sitter; Rust repositories prefer rust-analyzer SCIP, falling back to tree-sitter if unavailable]
-  #bullet[Semantic vector search via BGE-small-en-v1.5 embeddings (384-dim) and sqlite-vec KNN; falls back to nucleo-matcher fuzzy symbol search when embeddings are absent]
-  #bullet[Persists function/struct/trait/class/interface/enum/module indexes to a global SQLite store; search results include file path, line range, signature, and 1-hop calls/called-by relationships]
-  #bullet[Reproducible local reference-repository management layer with shallow clone, branch/tag selection, stable repository IDs, clone reuse, and 5 GB LRU cache eviction]
-  #bullet[Extensible via `LanguageParser`/`Searcher` trait boundaries; CI runs Ubuntu and macOS, Rustfmt, Clippy -D warnings, and MSRV validation]
-  #bullet[Experimental analysis feature that extracts before/after structural migration patterns at function/class/method granularity by diffing changed files across Git revisions]
-]
-
+#bullet[Designed and delivered paid 1:1 instruction for two learners with no prior development background, covering requirements analysis, architecture, technical decision-making, and AI-assisted workflows; public course rating 5.0/5.0]
 
 // ══════════════════════════════════════════════
 //  SELECTED CONTRIBUTION
@@ -306,36 +268,31 @@
   subtitle: "C++20 psychological-horror visual novel with an embedded reverse-engineering VM",
   url: "store.steampowered.com/app/3671770/MyDearestexe",
   bdg: "In Development",
-  tags: ("C++20", "Raylib", "CMake", "VM", "Disassembler", "Objective-C++", "Win32", "Sanitizers"),
+  tags: ("C++20", "Raylib", "CMake", "VM", "Disassembler", "Objective-C++", "Win32"),
 )[
   #text(size: 8.8pt, fill: rgb("#334155"))[
-    An upcoming Steam title — a cross-platform C++20 psychological-horror visual novel built around a pseudo-x86 VM and assembler/disassembler-based puzzle system — where I contributed to the private codebase as a primary code contributor.
+    Primary code contributor to the private codebase of an upcoming cross-platform Steam title featuring a pseudo-x86 VM and assembler/disassembler-based puzzles.
   ]
   #v(0.1cm)
-  #bullet[Added VM edge-case and memory-boundary tests; performed runtime bug fixes and execution stability improvements]
-  #bullet[Contributed to the English/Russian/Korean localization infrastructure and implemented a custom dubeolsik (두벌식) Korean IME using GLFW raw-key input and Unicode composition rules]
-  #bullet[Collaborated on the macOS Objective-C++ and Windows Win32 platform layers, CMake build, and AddressSanitizer/UndefinedBehaviorSanitizer-based CI environment]
+  #bullet[Added VM edge-case and memory-boundary tests, fixed runtime defects, and improved execution stability]
+  #bullet[Implemented a custom dubeolsik Korean IME using GLFW raw-key input and Unicode composition rules, and contributed to macOS Objective-C++ / Windows Win32 platform layers]
 ]
 
-
+// ══════════════════════════════════════════════
+//  TECHNICAL EXPERTISE
 // ══════════════════════════════════════════════
 #section("Technical Expertise")
 
 #skill-row("Focus",
-  "Decompiler Architecture · Binary Analysis · IR Design · Symbolic Execution · Differential Testing · Source-Grounded AI Systems")
-
+  "Decompiler Architecture · Program Analysis · IR/Midend Design · CFG Structuring · Differential Verification · Binary Analysis")
 #skill-row("Languages",
   "Rust · Python · C · C++ · TypeScript · x86/x64 Assembly")
-
 #skill-row("RE & Security",
-  "Radare2 · Ghidra · Frida · GDB · x64dbg · angr · CAPA · YARA · LIEF · Volatility 3")
-
+  "Ghidra · Radare2 · angr · Frida · GDB · x64dbg · CAPA · YARA · LIEF · Volatility 3")
 #skill-row("Systems",
-  "Decompilation · IR Lifting · Static/Dynamic Analysis · Concolic Execution · Data-Flow Analysis")
-
+  "Decompilation · IR Lifting · Static/Dynamic Analysis · Symbolic/Concolic Execution · Data-Flow Analysis")
 #skill-row("Tooling",
   "Git · GitHub Actions · Docker · Linux · MCP · tree-sitter · SCIP · SQLite")
-
 
 // ══════════════════════════════════════════════
 //  EDUCATION
@@ -366,7 +323,6 @@
   ],
   align(right, text(fill: muted, size: 8pt, "2017 – 2019")),
 )
-
 
 // ══════════════════════════════════════════════
 //  LANGUAGES
