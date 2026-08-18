@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — Resume (EN)  v7
+//  Sung Joo Kim — Resume (EN)  v8
 //  Reverse Engineering · Decompiler Systems · Program Analysis · Systems Engineering
 // ─────────────────────────────────────────────
 
@@ -94,6 +94,21 @@
   v(0.09cm)
   for t in tags { tag(t); h(2.5pt) }
   v(0.22cm)
+}
+
+#let selected-work(title: "", url: "", body) = {
+  block(sticky: true)[
+    #grid(
+      columns: (1fr, auto),
+      gutter: 0pt,
+      text(weight: "bold", size: 9.2pt, fill: dark, title),
+      align(right + horizon,
+        link("https://" + url, text(fill: accent, size: 7.4pt, url)))
+    )
+    #v(0.05cm)
+    #text(size: 8.5pt, fill: rgb("#334155"), body)
+    #v(0.15cm)
+  ]
 }
 
 // ══════════════════════════════════════════════
@@ -216,7 +231,7 @@
   )
   #v(0.1cm)
 ]
-#bullet[Own architecture, core implementation, testing, benchmarking, CI, documentation, and releases for Fission, fission-benchmark, Reversecore MCP, and Dioxuscut]
+#bullet[Own end-to-end architecture, core implementation, testing and benchmarking, CI, documentation, and release lifecycle for public low-level and developer-tooling systems]
 #bullet[Use ADRs, public/output contracts, quality gates, and release-promotion boundaries; document and revert approaches that regress measured output rather than preserving them as sunk work]
 #bullet[Maintain open-source repositories with Semantic Versioning, GitHub Releases, contribution/review guides, security policy, and staged CI gates]
 #v(0.2cm)
@@ -258,23 +273,29 @@
 #bullet[Designed and delivered paid 1:1 instruction for two learners with no prior development background, covering requirements analysis, architecture, technical decision-making, and AI-assisted workflows; public course rating 5.0/5.0]
 
 // ══════════════════════════════════════════════
-//  SELECTED CONTRIBUTION
+//  SELECTED TECHNICAL WORK
 // ══════════════════════════════════════════════
-#section("Selected Contribution")
+#section("Selected Technical Work")
 
-#project(
-  title: "MyDearest.exe",
-  subtitle: "C++20 psychological-horror visual novel with an embedded reverse-engineering VM",
-  url: "store.steampowered.com/app/3671770/MyDearestexe",
-  bdg: "In Development",
-  tags: ("C++20", "Raylib", "CMake", "VM", "Disassembler", "Objective-C++", "Win32"),
+#selected-work(
+  title: "EverPlanet Client Reverse Engineering",
+  url: "github.com/sjkim1127/Everplanet_Reverse_Engineering",
 )[
-  #text(size: 8.8pt, fill: rgb("#334155"))[
-    Primary code contributor to the private codebase of an upcoming cross-platform Steam title featuring a pseudo-x86 VM and assembler/disassembler-based puzzles.
-  ]
-  #v(0.1cm)
-  #bullet[Added VM edge-case and memory-boundary tests, fixed runtime defects, and improved execution stability]
-  #bullet[Implemented a custom dubeolsik Korean IME using GLFW raw-key input and Unicode composition rules, and contributed to macOS Objective-C++ / Windows Win32 platform layers]
+  Reverse-engineered a discontinued 32-bit Windows game client using Ghidra, Frida, and x64dbg; traced runtime validation and network-processing paths, reconstructed proprietary packet framing/hash/IV and PIN/CHI file-decoding behavior, and built instrumentation for local server-emulation experiments.
+]
+
+#selected-work(
+  title: "fossil-mcp",
+  url: "github.com/sjkim1127/fossil-mcp",
+)[
+  Rust MCP implementation-search engine using tree-sitter/SCIP symbol and call-edge indexing, SQLite persistence, semantic/fuzzy retrieval, and source line-range reads to give AI agents source-grounded implementation candidates.
+]
+
+#selected-work(
+  title: "Eon",
+  url: "github.com/sjkim1127/Eon",
+)[
+  Rust monorepo that separates multiple deterministic rule/calculation engines into domain-owned crates behind an `eon-service` façade, with a Dioxus Web/WASM UI consuming the same typed service boundary to keep domain logic, DTOs, and presentation isolated.
 ]
 
 // ══════════════════════════════════════════════
