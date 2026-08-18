@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — Resume (EN)  v4
+//  Sung Joo Kim — Resume (EN)  v5
 //  Reverse Engineering · Decompiler Systems · Program Analysis · Systems Engineering
 // ─────────────────────────────────────────────
 
@@ -156,17 +156,17 @@
 
 #project(
   title: "fission-benchmark",
-  subtitle: "Reproducible multi-decompiler evaluation and publication infrastructure",
+  subtitle: "Measurement architecture for reproducible decompiler evaluation",
   url: "github.com/fission-systems/fission-benchmark",
-  tags: ("Python", "Docker", "FastAPI", "Differential Testing", "Holdout Evaluation", "GitHub Actions"),
+  tags: ("Python", "Docker", "FastAPI", "Semantic Oracle", "Differential Testing", "Holdout Evaluation", "Reproducibility"),
 )[
   #text(size: 8.8pt, fill: rgb("#334155"))[
-    Reproducible infrastructure for comparing Fission, Ghidra, angr, and other decompilers under the same function-boundary, corpus, and provenance conditions while separating development measurements from publishable evidence.
+    Reproducible measurement system comparing decompilers under shared function-boundary, execution-oracle, corpus, and provenance contracts while separating ranking evidence from diagnostic metrics.
   ]
   #v(0.1cm)
-  #bullet[Unified nine decompilers behind isolated Docker adapters and a common HTTP API; combined parallel function-level execution, failure taxonomy, same-function validation, and compile/readability/latency diagnostics in one measurement pipeline]
-  #bullet[Designed fixed-seed 80/20 dev/holdout evaluation with cross-compiler/optimization coverage, multi-decompiler consensus, and provenance checks to separate overfitting and harness defects from decompiler-quality gaps]
-  #bullet[Separated `valid` from `publishable` runs so smoke/local measurements cannot contaminate official rankings; official publication requires linked holdout, oracle, overfitting, and provenance evidence]
+  #bullet[Unified nine decompilers behind isolated Docker/FastAPI adapters and enforced a `(binary, address)` same-function contract; used original-binary semantic execution as the sole ranking axis while reporting coverage, boundary failures, and failure taxonomy separately]
+  #bullet[Built smoke, core C/PE, optimization-cliff, C++, Rust, Go, multi-ISA, and full-matrix profiles with deterministic 80/20 dev/holdout evaluation, plus layered Ghidra parity across decode, assembly, P-Code, CFG, and function discovery and measurement-health gates for separating harness defects from decompiler regressions]
+  #bullet[Designed fail-closed publication gates requiring oracle, holdout, provenance, and measurement-health evidence; generated release eval-kits binding rows, binaries, preprocessed sources, and source CFGs with SHA-256 manifests, and added a separate non-ranking DecBench-scale track covering 34,097 resolved functions]
 ]
 
 #project(
