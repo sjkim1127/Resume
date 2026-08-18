@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — Resume  v9
+//  Sung Joo Kim — Resume  v10
 //  Reverse Engineering · Decompiler Systems · Program Analysis · Systems Engineering
 // ─────────────────────────────────────────────
 
@@ -287,15 +287,17 @@
 #section("Technical Expertise")
 
 #skill-row("Focus",
-  "Decompiler Architecture · Program Analysis · IR/Midend Design · CFG Structuring · Differential Verification · Binary Analysis")
+  "Decompiler Architecture · Program Analysis · IR/Midend Design · CFG Structuring · Binary Analysis · Systems Engineering")
 #skill-row("Languages",
   "Rust · Python · C · C++ · TypeScript · x86/x64 Assembly")
+#skill-row("Program Analysis",
+  "SLEIGH/P-Code · IR Lifting · Data-Flow Analysis · Type Recovery · Emulation · Symbolic/Concolic Execution")
 #skill-row("RE & Security",
-  "Ghidra · Radare2 · angr · Frida · GDB · x64dbg · CAPA · YARA · LIEF · Volatility 3")
-#skill-row("Systems",
-  "Decompilation · IR Lifting · Static/Dynamic Analysis · Symbolic/Concolic Execution · Data-Flow Analysis")
-#skill-row("Tooling",
-  "Git · GitHub Actions · Docker · Linux · MCP · tree-sitter · SCIP · SQLite")
+  "Ghidra · Radare2 · angr · Frida · CAPA · YARA · LIEF · Volatility 3 · GDB/x64dbg")
+#skill-row("Graphics & Media",
+  "Scene Graphs · wgpu · tiny-skia · FFmpeg · Taffy · Video/Audio Pipelines")
+#skill-row("Evaluation & Infra",
+  "Differential Testing · Semantic Oracles · Reproducible Evaluation · Docker · GitHub Actions · FastAPI · Linux")
 
 // ══════════════════════════════════════════════
 //  EDUCATION
