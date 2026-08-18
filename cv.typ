@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — Resume  v7
+//  Sung Joo Kim — Resume  v8
 //  Reverse Engineering · Decompiler Systems · Program Analysis · Systems Engineering
 // ─────────────────────────────────────────────
 
@@ -189,17 +189,17 @@
 ]
 
 #project(
-  title: "fossil-mcp",
-  subtitle: "Rust MCP server for source-grounded implementation discovery",
-  url: "github.com/sjkim1127/fossil-mcp",
-  tags: ("Rust", "rmcp", "tree-sitter", "SCIP", "fastembed", "sqlite-vec", "SQLite"),
+  title: "Dioxuscut",
+  subtitle: "Browser-free programmatic video rendering framework in Rust",
+  url: "github.com/sjkim1127/Dioxuscut",
+  tags: ("Rust", "Dioxus", "Scene Graph", "tiny-skia", "wgpu", "FFmpeg", "Taffy", "Media Pipeline"),
 )[
   #text(size: 8.8pt, fill: rgb("#334155"))[
-    공개 저장소를 로컬에 clone·index하고 AI agent가 구현 근거의 정확한 파일, 심볼, 시그니처, 라인 범위와 호출 관계를 회수할 수 있게 하는 source-grounded code retrieval system.
+    브라우저 없이 코드로 영상·모션 그래픽을 생성하는 Rust-native rendering framework로, native Scene IR부터 rasterization·media decode·audio mixing·encoding까지 하나의 pipeline으로 구성.
   ]
   #v(0.1cm)
-  #bullet[tree-sitter와 rust-analyzer SCIP로 심볼·호출 관계를 추출하고 BGE embeddings + sqlite-vec KNN 및 fuzzy symbol search를 결합한 retrieval pipeline 구현]
-  #bullet[5-crate Rust workspace, persistent SQLite index, stable repository identity·clone reuse·LRU cache와 `LanguageParser`/`Searcher` 확장 경계를 설계]
+  #bullet[native Scene graph와 tiny-skia CPU rasterizer, experimental wgpu GPU renderer를 구현하고 bounded-memory parallel frame rendering을 FFmpeg stdin encoding pipeline에 연결; H.264/H.265/VP9/AV1/ProRes/GIF 및 still image 출력 지원]
+  #bullet[Dioxus VirtualDom mutation과 CSS subset을 Taffy block/Flexbox/Grid layout을 통해 native Scene IR로 변환하고, 동일 composition contract를 CLI export와 Player/Studio preview에서 공유; local video decoding과 multi-track audio mixing 통합]
 ]
 
 // ══════════════════════════════════════════════
@@ -220,7 +220,7 @@
   )
   #v(0.1cm)
 ]
-#bullet[Fission, fission-benchmark, Reversecore MCP, fossil-mcp의 아키텍처·핵심 구현·테스트·benchmark·CI·문서화·release를 독립적으로 운영]
+#bullet[Fission, fission-benchmark, Reversecore MCP, Dioxuscut의 아키텍처·핵심 구현·테스트·benchmark·CI·문서화·release를 독립적으로 운영]
 #bullet[ADR, public/output contract, quality gate와 release promotion 경계를 명시하고, 측정 결과가 나빠진 접근도 문서화·revert하는 evidence-driven 개발 프로세스 운영]
 #bullet[오픈소스 저장소를 Semantic Versioning, GitHub Releases, contribution/review guide, 보안 정책 및 다단계 CI gate와 함께 유지보수]
 #v(0.2cm)
