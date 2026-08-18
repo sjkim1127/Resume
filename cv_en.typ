@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — Resume (EN)  v6
+//  Sung Joo Kim — Resume (EN)  v7
 //  Reverse Engineering · Decompiler Systems · Program Analysis · Systems Engineering
 // ─────────────────────────────────────────────
 
@@ -127,9 +127,9 @@
 // ══════════════════════════════════════════════
 #section("Professional Summary")
 #text(size: 9pt, fill: rgb("#334155"))[
-  I design and build systems that recover low-level program semantics into structured, verifiable analysis artifacts.
-  My primary project, Fission, is a Rust-native decompiler spanning SLEIGH lifting, owned IR/midend layers, CFG structuring, type recovery, and execution-based semantic verification.
-  I prioritize correctness, reproducible evaluation, explicit ownership boundaries, and measured quality improvements over feature count.
+  Independent systems engineer focused on reverse engineering, program analysis, and low-level software systems.
+  I design and build decompiler infrastructure, reproducible evaluation systems, security-analysis platforms, and Rust-native media pipelines, with recurring emphasis on IR/CFG design, emulation, differential verification, and measurable correctness.
+  I prioritize explicit ownership boundaries, reproducibility, and maintainable systems over feature count.
 ]
 
 // ══════════════════════════════════════════════
@@ -147,11 +147,10 @@
     A Rust-native decompiler and reverse-engineering workspace that owns the pipeline after Ghidra-style SLEIGH lifting: IR, midend, control-flow structuring, type recovery, rendering, and correctness gates.
   ]
   #v(0.1cm)
-  #bullet[Designed a 27-crate Rust workspace with explicit ownership boundaries across loader → SLEIGH/P-Code frontend → NIR/PreHIR/HIR → normalization/structuring → decompiler output, plus emulator, solver, DIR, and analysis-backend layers]
+  #bullet[Designed a 27-crate Rust workspace with explicit ownership boundaries across loader → SLEIGH/P-Code frontend → NIR/PreHIR/HIR → normalization/structuring → decompiler output, plus emulator, solver, DIR, and analysis backends; made 125K+ SLEIGH constructor templates across 133 language variants runtime-reachable]
   #bullet[Implemented three CFG-structuring strategies — Ghidra-style CollapseStructure rules, angr/Phoenix schema match-and-fold, and DREAM reaching conditions — over a shared live shrinking `CollapseGraph`, selecting the best candidate per function using raw/normalized/post-layout quality comparison]
   #bullet[On the DecBench sample set, decompiled all 224 binaries / 250 functions and reduced explicit gotos from v0.1.9 to v0.2.x by 2,089→621 (-70.3%) in NIR and 1,983→621 (-68.7%) in HIR; on 204 functions shared with Ghidra and angr: Fission 597 / Ghidra 691 / angr 420]
-  #bullet[Built an execution-differential correctness tier that evaluates decompiled bodies against the same machine code under `fission-emulator`, backed by per-file regression gates, 2,500+ workspace tests, and sabotage-based checks for semantic regressions]
-  #bullet[Made 125,369 SLEIGH constructor templates across 133 real language variants runtime-reachable and integrated FID-based library identification, large type/signature corpora, ordinal resolution, and BSim-inspired structural function similarity]
+  #bullet[Built an execution-differential correctness tier comparing decompiled bodies against the same machine code under `fission-emulator`, backed by per-file regression gates, 2,500+ workspace tests, and sabotage-based checks for semantic regressions]
 ]
 
 #project(
@@ -165,8 +164,8 @@
   ]
   #v(0.1cm)
   #bullet[Unified nine decompilers behind isolated Docker/FastAPI adapters and enforced a `(binary, address)` same-function contract; used original-binary semantic execution as the sole ranking axis while reporting coverage, boundary failures, and failure taxonomy separately]
-  #bullet[Built smoke, core C/PE, optimization-cliff, C++, Rust, Go, multi-ISA, and full-matrix profiles with deterministic 80/20 dev/holdout evaluation, plus layered Ghidra parity across decode, assembly, P-Code, CFG, and function discovery and measurement-health gates for separating harness defects from decompiler regressions]
-  #bullet[Designed fail-closed publication gates requiring oracle, holdout, provenance, and measurement-health evidence; generated release eval-kits binding rows, binaries, preprocessed sources, and source CFGs with SHA-256 manifests, and added a separate non-ranking DecBench-scale track covering 34,097 resolved functions]
+  #bullet[Built deterministic 80/20 dev/holdout and cross-language, optimization, and ISA evaluation matrices, plus layered Ghidra parity across decode, assembly, P-Code, CFG, and function discovery with measurement-health gates for separating harness defects from decompiler regressions]
+  #bullet[Designed fail-closed publication gates requiring oracle, holdout, provenance, and measurement-health evidence; generated release eval-kits binding rows, binaries, preprocessed sources, and source CFGs with SHA-256 manifests, and added a separate non-ranking DecBench-scale track covering 34K+ functions]
 ]
 
 #project(
@@ -181,8 +180,7 @@
   ]
   #v(0.1cm)
   #bullet[Unified 120 typed MCP tools spanning static analysis, decompilation, malware triage, vulnerability research, SAST, and memory/disk/network forensics, plus 22 guided analysis prompts and 11 URI resources in an async FastMCP server]
-  #bullet[Designed shared analysis infrastructure including a Radare2 connection pool, SQLite analysis memory, Redis/arq task queue, SHA-256 result cache, OBSERVED/INFERRED/POSSIBLE evidence engine, and retry/circuit-breaker/timeout resilience layers]
-  #bullet[Enforced shell-free execution, TOCTOU- and symlink-aware path validation, non-root Docker, and CPU/memory/PID/network limits; maintained 1,957 tests at 87% coverage with security-focused CI and PyPI/GHCR distribution]
+  #bullet[Designed shared infrastructure with a Radare2 connection pool, SQLite analysis memory, Redis/arq queue, SHA-256 cache, and evidence/resilience layers; enforced shell-free execution, TOCTOU- and symlink-aware path validation, and non-root Docker limits while maintaining 1,957 tests at 87% coverage with security-focused CI and PyPI/GHCR distribution]
   #bullet[Reached GitHub ★180+ with 18 forks; featured by the official Radare2 project account and AISecHub, with a SafeSkill security scan score of 93/100 (Verified Safe)]
 ]
 
