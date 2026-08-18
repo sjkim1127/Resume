@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — Resume (EN)  v2
+//  Sung Joo Kim — Resume (EN)  v3
 //  Reverse Engineering · Decompiler Systems · Program Analysis · Systems Engineering
 // ─────────────────────────────────────────────
 
@@ -171,18 +171,19 @@
 
 #project(
   title: "Reversecore_MCP",
-  subtitle: "AI-native reverse engineering and security analysis MCP platform",
+  subtitle: "Security-first MCP platform for AI-driven reverse engineering",
   url: "github.com/sjkim1127/Reversecore_MCP",
   bdg: "★ 180+",
   tags: ("Python", "FastMCP", "Radare2", "angr", "YARA", "LIEF", "Volatility 3", "Docker"),
 )[
   #text(size: 8.8pt, fill: rgb("#334155"))[
-    Security-analysis platform exposing Radare2, r2ghidra, angr, CAPA, YARA, LIEF, Volatility 3, and related engines to AI agents through a unified MCP interface.
+    Security-first analysis platform exposing Radare2, r2ghidra, angr, CAPA, YARA, LIEF, Volatility 3, and related engines to AI agents through a unified MCP interface.
   ]
   #v(0.1cm)
-  #bullet[Designed 100+ MCP operations spanning static analysis, decompilation, malware triage, SAST, and memory/disk/network forensics, with async long-running jobs, analysis memory, and evidence classification]
-  #bullet[Enforced shell-free execution, workspace path isolation, non-root Docker, and CPU/memory/PID/network limits; maintained 1,500+ tests and security-focused CI]
-  #bullet[Reached GitHub ★180+ and was featured by the official Radare2 project account and AISecHub]
+  #bullet[Unified 120 typed MCP tools spanning static analysis, decompilation, malware triage, vulnerability research, SAST, and memory/disk/network forensics, plus 22 guided analysis prompts and 11 URI resources in an async FastMCP server]
+  #bullet[Designed shared analysis infrastructure including a Radare2 connection pool, SQLite analysis memory, Redis/arq task queue, SHA-256 result cache, OBSERVED/INFERRED/POSSIBLE evidence engine, and retry/circuit-breaker/timeout resilience layers]
+  #bullet[Enforced shell-free execution, TOCTOU- and symlink-aware path validation, non-root Docker, and CPU/memory/PID/network limits; maintained 1,957 tests at 87% coverage with security-focused CI and PyPI/GHCR distribution]
+  #bullet[Reached GitHub ★180+ with 18 forks; featured by the official Radare2 project account and AISecHub, with a SafeSkill security scan score of 93/100 (Verified Safe)]
 ]
 
 #project(
