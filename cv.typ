@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — Resume  v11
+//  Sung Joo Kim — Resume  v12
 //  Reverse Engineering · Decompiler Systems · Program Analysis · Systems Engineering
 // ─────────────────────────────────────────────
 
@@ -94,6 +94,21 @@
   v(0.09cm)
   for t in tags { tag(t); h(2.5pt) }
   v(0.22cm)
+}
+
+#let selected-work(title: "", url: "", body) = {
+  block(sticky: true)[
+    #grid(
+      columns: (1fr, auto),
+      gutter: 0pt,
+      text(weight: "bold", size: 9.2pt, fill: dark, title),
+      align(right + horizon,
+        link("https://" + url, text(fill: accent, size: 7.4pt, url)))
+    )
+    #v(0.05cm)
+    #text(size: 8.5pt, fill: rgb("#334155"), body)
+    #v(0.15cm)
+  ]
 }
 
 // ══════════════════════════════════════════════
@@ -218,7 +233,7 @@
   )
   #v(0.1cm)
 ]
-#bullet[Fission, fission-benchmark, Reversecore MCP, Dioxuscut의 아키텍처·핵심 구현·테스트·benchmark·CI·문서화·release를 독립적으로 운영]
+#bullet[공개 저수준·개발자 도구 시스템의 아키텍처, 핵심 구현, 테스트·benchmark, CI, 문서화와 release lifecycle을 end-to-end로 소유]
 #bullet[ADR, public/output contract, quality gate와 release promotion 경계를 명시하고, 측정 결과가 나빠진 접근도 문서화·revert하는 evidence-driven 개발 프로세스 운영]
 #bullet[오픈소스 저장소를 Semantic Versioning, GitHub Releases, contribution/review guide, 보안 정책 및 다단계 CI gate와 함께 유지보수]
 #v(0.2cm)
@@ -260,23 +275,29 @@
 #bullet[개발 경험이 없던 입문자 2명을 대상으로 요구사항 분석·아키텍처·기술 의사결정·AI-assisted workflow를 포함한 유료 1:1 교육을 설계·운영; 공개 수강 리뷰 5.0/5.0]
 
 // ══════════════════════════════════════════════
-//  SELECTED CONTRIBUTION
+//  SELECTED TECHNICAL WORK
 // ══════════════════════════════════════════════
-#section("Selected Contribution")
+#section("Selected Technical Work")
 
-#project(
-  title: "MyDearest.exe",
-  subtitle: "C++20 psychological-horror visual novel with an embedded reverse-engineering VM",
-  url: "store.steampowered.com/app/3671770/MyDearestexe",
-  bdg: "In Development",
-  tags: ("C++20", "Raylib", "CMake", "VM", "Disassembler", "Objective-C++", "Win32"),
+#selected-work(
+  title: "EverPlanet Client Reverse Engineering",
+  url: "github.com/sjkim1127/Everplanet_Reverse_Engineering",
 )[
-  #text(size: 8.8pt, fill: rgb("#334155"))[
-    pseudo-x86 VM과 assembler/disassembler 기반 퍼즐을 포함하는 크로스플랫폼 Steam 출시 예정작의 비공개 코드베이스에 주요 contributor로 참여.
-  ]
-  #v(0.1cm)
-  #bullet[VM edge case·memory boundary 테스트, 런타임 버그 수정 및 실행 안정성 개선]
-  #bullet[GLFW raw-key input과 Unicode 조합 규칙을 이용한 커스텀 두벌식 한글 입력기 및 macOS Objective-C++ / Windows Win32 플랫폼 계층 작업]
+  서비스 종료된 32-bit Windows 게임 클라이언트를 Ghidra·Frida·x64dbg로 정적/동적 분석하고 런타임 검증·네트워크 처리 경로를 추적. proprietary packet framing/hash/IV와 PIN/CHI file-decoding behavior를 복원하고, Frida/x64dbg 분석 자동화 및 local server-emulation 실험으로 연결.
+]
+
+#selected-work(
+  title: "fossil-mcp",
+  url: "github.com/sjkim1127/fossil-mcp",
+)[
+  Rust 기반 MCP implementation-search engine. tree-sitter/SCIP로 symbol·call edge를 색인하고 SQLite에 저장하며 semantic/fuzzy retrieval과 source line-range 조회를 결합해 AI agent가 구현 위치를 source-grounded하게 추적하도록 설계.
+]
+
+#selected-work(
+  title: "Eon",
+  url: "github.com/sjkim1127/Eon",
+)[
+  여러 deterministic rule/calculation engine을 역할별 Rust crate로 분리하고 `eon-service` façade 뒤에 통합한 monorepo. Dioxus Web/WASM UI가 동일 typed service boundary를 사용하도록 구성해 domain logic·DTO·UI ownership을 명확히 분리.
 ]
 
 // ══════════════════════════════════════════════
