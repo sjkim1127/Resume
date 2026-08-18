@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — Resume  v10
+//  Sung Joo Kim — Resume  v11
 //  Reverse Engineering · Decompiler Systems · Program Analysis · Systems Engineering
 // ─────────────────────────────────────────────
 
@@ -129,9 +129,9 @@
 // ══════════════════════════════════════════════
 #section("Professional Summary")
 #text(size: 9pt, fill: rgb("#334155"))[
-  저수준 프로그램 의미를 구조적이고 검증 가능한 분석 결과로 복구하는 시스템을 설계·구현합니다.
-  주력 프로젝트 Fission에서 SLEIGH 기반 리프팅, 자체 NIR/HIR 및 midend, CFG 구조화, 타입 복구, 실행 기반 의미 검증까지 디컴파일 파이프라인을 Rust로 개발하고 있습니다.
-  구현 규모보다 correctness, 재현 가능한 평가, 명확한 ownership boundary와 측정 가능한 품질 개선을 우선합니다.
+  리버스 엔지니어링과 프로그램 분석을 중심으로 저수준 시스템의 의미를 구조적이고 검증 가능한 결과로 복구하는 독립 시스템 엔지니어입니다.
+  Fission 디컴파일러를 중심으로 재현 가능한 평가 인프라, AI 기반 보안 분석 플랫폼, Rust-native 미디어 렌더링 프레임워크를 설계·구현하며 IR/CFG 설계, emulation, differential verification과 measurable correctness를 공통 기반으로 다룹니다.
+  명확한 ownership boundary, 재현 가능한 평가와 장기 유지보수를 기능 수보다 우선합니다.
 ]
 
 // ══════════════════════════════════════════════
@@ -149,11 +149,10 @@
     바이너리 로딩과 Ghidra-style SLEIGH 리프팅 이후의 IR, midend, 구조화, 타입 복구, 렌더링 및 correctness gate를 자체 소유하는 Rust 기반 디컴파일러·리버스 엔지니어링 워크스페이스.
   ]
   #v(0.1cm)
-  #bullet[27개 Rust workspace crate로 loader → SLEIGH/P-Code frontend → NIR/PreHIR/HIR → normalize/structuring → decompiler output을 분리하고, emulator·solver·DIR·analysis backend까지 명시적 ownership boundary로 구성]
+  #bullet[27개 Rust workspace crate로 loader → SLEIGH/P-Code frontend → NIR/PreHIR/HIR → normalize/structuring → decompiler output을 분리하고 emulator·solver·DIR·analysis backend까지 구성; 125K+ SLEIGH constructor template / 133개 language variant를 runtime-ready 상태로 연결]
   #bullet[Ghidra CollapseStructure 계열, angr/Phoenix schema match-and-fold, DREAM reaching conditions의 세 CFG structuring 전략을 하나의 live shrinking `CollapseGraph` 위에 구현하고, raw/normalized/post-layout 품질을 비교해 함수별 최적 candidate를 선택]
   #bullet[DecBench sample set 224개 바이너리·250개 함수 전부 디컴파일; v0.1.9 대비 explicit goto를 NIR 2,089→621(-70.3%), HIR 1,983→621(-68.7%)로 감소. Fission·Ghidra·angr 공통 204개 함수에서는 Fission 597 / Ghidra 691 / angr 420]
-  #bullet[디컴파일된 body를 평가하고 동일 machine code를 `fission-emulator`로 실행해 결과를 비교하는 execution-differential correctness tier와 per-file regression gate를 구축; 2,500+ workspace tests 및 sabotage-based 검증으로 의미 보존 회귀 탐지]
-  #bullet[125,369개 SLEIGH constructor template / 133개 실제 language variant를 runtime-ready 상태로 연결하고, FID 기반 library identification·대규모 type/signature corpus·ordinal resolution·BSim-inspired function similarity를 통합]
+  #bullet[디컴파일된 body를 동일 machine code의 `fission-emulator` 실행 결과와 비교하는 execution-differential correctness tier와 per-file regression gate를 구축하고, 2,500+ workspace tests 및 sabotage-based 검증으로 의미 보존 회귀를 탐지]
 ]
 
 #project(
@@ -167,8 +166,8 @@
   ]
   #v(0.1cm)
   #bullet[9개 디컴파일러를 격리된 Docker/FastAPI adapter 뒤에 통합하고 `(binary, address)` 단위 same-function contract를 강제; original-binary semantic execution을 유일한 ranking axis로 사용하며 coverage·boundary failure·failure taxonomy는 별도 진단으로 보고]
-  #bullet[smoke·core C/PE·optimization cliff·C++·Rust·Go·multi-ISA·full-matrix profile과 deterministic 80/20 dev/holdout을 운영하고, Ghidra 대비 decode·assembly·P-Code·CFG·function-discovery layered parity 및 measurement-health gate로 harness와 decompiler regression을 구분]
-  #bullet[official run만 fail-closed publication gate를 통과하도록 oracle·holdout·provenance·measurement-health evidence를 검증하고, rows·binaries·preprocessed source·source CFG를 SHA-256 manifest로 묶은 release eval-kit을 생성; 별도 DecBench-scale track에서 34,097 resolved functions를 non-ranking 평가]
+  #bullet[deterministic 80/20 dev/holdout과 cross-language·optimization·ISA evaluation matrix를 운영하고, Ghidra 대비 decode·assembly·P-Code·CFG·function-discovery layered parity 및 measurement-health gate로 harness defect와 decompiler regression을 구분]
+  #bullet[official run만 fail-closed publication gate를 통과하도록 oracle·holdout·provenance·measurement-health evidence를 검증하고, rows·binaries·preprocessed source·source CFG를 SHA-256 manifest로 묶은 release eval-kit을 생성; 별도 DecBench-scale track에서 34K+ 함수를 non-ranking 평가]
 ]
 
 #project(
@@ -183,8 +182,7 @@
   ]
   #v(0.1cm)
   #bullet[정적 분석·디컴파일·악성코드 트리아지·취약점 연구·SAST·메모리/디스크/네트워크 포렌식을 포괄하는 120개 typed MCP tool, 22개 guided analysis prompt, 11개 URI resource를 하나의 async FastMCP 서버에 통합]
-  #bullet[Radare2 connection pool, SQLite 분석 메모리, Redis/arq task queue, SHA-256 result cache, OBSERVED/INFERRED/POSSIBLE evidence engine 및 retry/circuit-breaker/timeout resilience 계층을 포함한 공통 분석 인프라 설계]
-  #bullet[shell-free execution, TOCTOU·symlink-aware path validation, non-root Docker 및 CPU/메모리/PID/network 제한을 적용; 1,957 tests, 87% coverage와 security-focused CI를 유지하고 PyPI·GHCR로 배포]
+  #bullet[Radare2 connection pool, SQLite 분석 메모리, Redis/arq queue, SHA-256 cache와 evidence/resilience 계층을 설계하고 shell-free execution, TOCTOU·symlink-aware path validation, non-root Docker 제한을 적용; 1,957 tests, 87% coverage와 security-focused CI, PyPI·GHCR 배포 유지]
   #bullet[GitHub ★180+ 및 18 forks; Radare2 공식 프로젝트 계정·AISecHub 소개, SafeSkill security scan 93/100 Verified Safe]
 ]
 
