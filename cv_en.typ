@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — Resume (EN)  v11
+//  Sung Joo Kim — Resume (EN)  v12
 //  Reverse Engineering · Decompiler Systems · Program Analysis · Systems Engineering
 // ─────────────────────────────────────────────
 
@@ -157,10 +157,10 @@
   url: "github.com/fission-systems/Fission",
   bdg: "Publicly benchmarked · DecBench",
 )[
-  #bullet[Built Fission to translate compiled binaries into structured, source-like output; v0.2.1 ranked *9th/12 overall* on the public DecBench sample-set, with *51/246 exact structural recoveries* and *66.5% compilability*]
-  #bullet[Designed a 27-crate Rust pipeline spanning binary loading, SLEIGH/P-Code lifting, NIR/PreHIR/HIR, normalization, CFG structuring, and pseudocode output, with separate emulator, solver, DIR, and analysis backends]
-  #bullet[Built execution-differential validation against the same machine code under `fission-emulator`, backed by per-file regression gates, sabotage checks, and 2,500+ workspace tests]
-  #bullet[For specialist structuring work, built multiple CFG strategies with typed legality evidence (`RegionProof`) and fail-closed promotion across dominator/post-dominator, side-entry/exit, alias, loop, and switch constraints]
+  #bullet[Fission v0.2.1 was externally submitted, ingested, and published on DecBench's public sample-set, covering *250/250 functions* with *51/246 exact structural recoveries*, *56/250 Union*, and *66.5% compilability*]
+  #bullet[Designed a 27-crate Rust pipeline spanning binary loading, SLEIGH/P-Code lifting, NIR/PreHIR/HIR, normalization, CFG structuring, emulation, solver-backed validation, and pseudocode output; also implemented Fission-owned parsers and packed runtime resources for Ghidra FID/FIDBF and GDT data]
+  #bullet[Built execution-differential validation against the same machine code under `fission-emulator`, backed by per-function regression gates, sabotage checks, and 2,000+ tests across release-critical crates]
+  #bullet[Built multiple CFG-structuring strategies with typed legality evidence (`RegionProof`) and fail-closed promotion across dominator/post-dominator, side-entry/exit, alias, loop, and switch constraints]
 ]
 
 #section("Supporting Systems")
