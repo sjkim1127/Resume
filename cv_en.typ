@@ -146,7 +146,7 @@
 
 #section("Professional Summary")
 #text(size: 9pt, fill: rgb("#334155"))[
-  Systems and decompiler engineer focused on reverse engineering, program analysis, and Rust. Creator of Fission, a Rust-native decompiler independently evaluated on DecBench, with work spanning binary lifting, IR/CFG recovery, semantic validation, emulation, and reproducible benchmarking.
+  Systems and decompiler engineer focused on reverse engineering, program analysis, and Rust. Creator of Fission, a Rust-native decompiler evaluated on the public DecBench sample-set, with work spanning binary lifting, IR/CFG recovery, semantic validation, emulation, and reproducible benchmarking.
 ]
 
 #section("Flagship System")
