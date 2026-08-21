@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — Resume (KO)  v14
+//  Sung Joo Kim — Resume (KO)  v15
 //  Reverse Engineering · Decompiler Systems · Program Analysis · Systems Engineering
 // ─────────────────────────────────────────────
 
@@ -148,7 +148,7 @@
 
 #section("Professional Summary")
 #text(size: 9pt, fill: rgb("#334155"))[
-  리버스 엔지니어링, 프로그램 분석, Rust에 집중하는 시스템·디컴파일러 엔지니어입니다. Rust-native 디컴파일러 Fission을 설계·개발하고 있으며, binary lifting, IR/CFG 복구, semantic validation, emulation, 재현 가능한 benchmark infrastructure를 직접 구축합니다.
+  컴파일된 바이너리에서 프로그램의 동작과 구조를 복원·분석하는 도구를 만드는 시스템 엔지니어입니다. Rust-native 디컴파일러 Fission을 개발하고 있으며, 프로그램 분석, 제어흐름 복구, 에뮬레이션, 의미 검증, 재현 가능한 벤치마킹까지 직접 다룹니다.
 ]
 
 #section("Flagship System")
@@ -159,10 +159,10 @@
   url: "github.com/fission-systems/Fission",
   bdg: "Publicly benchmarked · DecBench",
 )[
-  #bullet[Fission v0.2.1이 공개 DecBench sample-set에서 *12개 디컴파일러 중 9위*를 기록했고, *51/246 exact structural recoveries*와 *66.5% compilability*를 달성; 외부 baseline을 확보하고 long-tail CFG robustness를 핵심 개선 과제로 식별]
-  #bullet[27개 Rust crate로 loader → SLEIGH/P-Code → NIR/PreHIR/HIR → normalization/CFG structuring → output pipeline을 설계하고 emulator·solver·DIR·analysis backend를 분리]
-  #bullet[여러 CFG structuring 전략과 typed legality evidence인 `RegionProof`를 구축하고 dominator/post-dominator, side-entry/exit, alias, loop, switch 조건이 불충분한 region은 fail-closed 방식으로 structured syntax 승격을 거부]
+  #bullet[컴파일된 바이너리를 구조화된 source-like output으로 복원하는 Rust-native 디컴파일러 Fission을 개발; v0.2.1은 공개 DecBench sample-set에서 *12개 중 9위*, *51/246 exact structural recoveries*, *66.5% compilability*를 기록]
+  #bullet[27개 Rust crate로 binary loading, SLEIGH/P-Code lifting, NIR/PreHIR/HIR, normalization, CFG structuring, pseudocode output을 연결하고 emulator·solver·DIR·analysis backend를 분리]
   #bullet[동일 machine code의 `fission-emulator` 실행과 디컴파일 결과를 비교하는 execution-differential validation을 구축하고 per-file regression gate, sabotage check, 2,500+ workspace test로 의미 보존 회귀를 탐지]
+  #bullet[전문 structuring 계층에서는 typed legality evidence인 `RegionProof`와 dominator/post-dominator, side-entry/exit, alias, loop, switch 제약을 이용해 불안전한 region 승격을 fail-closed 방식으로 차단]
 ]
 
 #section("Supporting Systems")
