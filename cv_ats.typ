@@ -23,17 +23,17 @@
 ]
 
 #heading("PROFESSIONAL SUMMARY")
-Systems and decompiler engineer focused on reverse engineering, program analysis, and Rust. Creator of Fission, a Rust-native decompiler evaluated on the public DecBench sample-set, with work spanning binary lifting, IR/CFG recovery, semantic validation, emulation, and reproducible benchmarking.
+Systems engineer building software that recovers and analyzes program behavior from compiled binaries. Creator of Fission, a Rust-native decompiler evaluated on the public DecBench sample-set, with deeper work in program analysis, control-flow recovery, emulation, semantic validation, and reproducible benchmarking.
 
 #heading("FLAGSHIP SYSTEM — FISSION")
 #text(weight: "bold", "Fission — Rust-native decompiler and program-analysis framework")
 #v(0.02cm)
 github.com/fission-systems/Fission
 
-- Fission v0.2.1 ranked 9th/12 overall on the public DecBench sample-set, with 51/246 exact structural recoveries and 66.5% compilability; the results established an external baseline and exposed long-tail CFG robustness as the primary failure mode.
-- Designed a 27-crate Rust pipeline spanning loader, SLEIGH/P-Code, NIR/PreHIR/HIR, normalization, CFG structuring, pseudocode output, emulation, solver integration, DIR, and analysis backends.
-- Built multiple CFG-structuring strategies with typed legality evidence (RegionProof) and fail-closed promotion across dominator/post-dominator, side-entry/exit, alias, loop, and switch constraints.
+- Built Fission to translate compiled binaries into structured, source-like output; v0.2.1 ranked 9th/12 overall on the public DecBench sample-set, with 51/246 exact structural recoveries and 66.5% compilability.
+- Designed a 27-crate Rust pipeline spanning binary loading, SLEIGH/P-Code lifting, NIR/PreHIR/HIR, normalization, CFG structuring, pseudocode output, emulation, solver integration, DIR, and analysis backends.
 - Built execution-differential validation against the same machine code under fission-emulator, backed by per-file regression gates, sabotage checks, and 2,500+ workspace tests.
+- For specialist structuring work, built multiple CFG strategies with typed legality evidence (RegionProof) and fail-closed promotion across dominator/post-dominator, side-entry/exit, alias, loop, and switch constraints.
 
 #heading("SUPPORTING SYSTEMS")
 #text(weight: "bold", "fission-benchmark — Reproducible decompiler evaluation and semantic-oracle infrastructure")
