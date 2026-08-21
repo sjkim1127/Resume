@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — LinkedIn Resume Snapshot  v5
+//  Sung Joo Kim — LinkedIn Resume Snapshot  v6
 //  One-page landscape overview optimized for LinkedIn media preview
 // ─────────────────────────────────────────────
 
@@ -91,7 +91,7 @@
 ]
 #v(0.07cm)
 #text(size: 8.8pt, weight: "semibold", fill: muted)[
-  Fission: public DecBench sample-set 9th/12 · 51/246 exact structural recoveries · 66.5% compilability · 2,500+ tests
+  Fission: public DecBench submission · 250/250 functions · 51/246 exact structural recoveries · 66.5% compilability · 2,000+ release-critical tests
   #h(0.6em)·#h(0.6em) Reversecore MCP: 120 typed tools · 1,957 tests · 87% coverage · GitHub ★180+
 ]
 #v(0.12cm)
@@ -115,10 +115,10 @@
         align(right + horizon, link("https://github.com/fission-systems/Fission", text(size: 8pt, fill: accent, "github.com/fission-systems/Fission"))),
       )
       #v(0.055cm)
-      #bullet[Translates compiled binaries into structured, source-like output; public DecBench sample-set: 9th/12 overall, 51/246 exact structural recoveries, and 66.5% compilability.]
-      #bullet[Owns the pipeline from binary loading and instruction lifting through multiple IR layers, control-flow structuring, and pseudocode output, plus emulation and analysis backends.]
-      #bullet[Checks decompiler output against execution of the same machine code, with per-file regression gates and 2,500+ workspace tests.]
-      #bullet[Specialist internals include SLEIGH/P-Code, NIR/PreHIR/HIR, CFG legality checks, solver integration, and fail-closed structuring.]
+      #bullet[v0.2.1 was externally submitted, ingested, and published on DecBench's public sample-set, covering 250/250 functions with 51/246 exact structural recoveries, 56/250 Union, and 66.5% compilability.]
+      #bullet[Owns the pipeline from binary loading and SLEIGH/P-Code lifting through NIR/PreHIR/HIR, CFG structuring, emulation, solver-backed validation, and pseudocode output; also includes Fission-owned FID/FIDBF and GDT parsing/resource paths.]
+      #bullet[Checks decompiler output against execution of the same machine code, with per-function regression gates, sabotage checks, and 2,000+ tests across release-critical crates.]
+      #bullet[Specialist internals include typed CFG legality evidence (RegionProof), dominator/post-dominator constraints, and fail-closed structuring.]
       #v(0.035cm)
       #pill("Rust") #h(2.5pt) #pill("SLEIGH / P-Code") #h(2.5pt) #pill("IR / Midend") #h(2.5pt) #pill("CFG Structuring") #h(2.5pt) #pill("Emulation")
     ]
