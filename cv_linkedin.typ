@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — LinkedIn Resume Snapshot  v4
+//  Sung Joo Kim — LinkedIn Resume Snapshot  v5
 //  One-page landscape overview optimized for LinkedIn media preview
 // ─────────────────────────────────────────────
 
@@ -87,7 +87,7 @@
 #v(0.09cm)
 
 #text(size: 10.25pt, fill: body)[
-  Systems and decompiler engineer building low-level software around binary semantics, IR/CFG recovery, semantic validation, reproducible evaluation, security automation, and native Rust pipelines.
+  Systems engineer building software that recovers and analyzes program behavior from compiled binaries. My deeper work spans decompiler internals, program analysis, semantic validation, and native Rust systems.
 ]
 #v(0.07cm)
 #text(size: 8.8pt, weight: "semibold", fill: muted)[
@@ -115,10 +115,10 @@
         align(right + horizon, link("https://github.com/fission-systems/Fission", text(size: 8pt, fill: accent, "github.com/fission-systems/Fission"))),
       )
       #v(0.055cm)
-      #bullet[Public DecBench sample-set: 9th/12 overall, 51/246 exact structural recoveries, and 66.5% compilability.]
-      #bullet[Owns loader → SLEIGH/P-Code → NIR/PreHIR/HIR → normalization/structuring → output, plus type recovery, emulation, solver, and analysis backends.]
-      #bullet[Implements multiple CFG-structuring strategies with typed legality evidence and fail-closed recovery for unsafe region promotion.]
-      #bullet[Execution-differential correctness against the same machine code under `fission-emulator`, with per-file regression gates and 2,500+ workspace tests.]
+      #bullet[Translates compiled binaries into structured, source-like output; public DecBench sample-set: 9th/12 overall, 51/246 exact structural recoveries, and 66.5% compilability.]
+      #bullet[Owns the pipeline from binary loading and instruction lifting through multiple IR layers, control-flow structuring, and pseudocode output, plus emulation and analysis backends.]
+      #bullet[Checks decompiler output against execution of the same machine code, with per-file regression gates and 2,500+ workspace tests.]
+      #bullet[Specialist internals include SLEIGH/P-Code, NIR/PreHIR/HIR, CFG legality checks, solver integration, and fail-closed structuring.]
       #v(0.035cm)
       #pill("Rust") #h(2.5pt) #pill("SLEIGH / P-Code") #h(2.5pt) #pill("IR / Midend") #h(2.5pt) #pill("CFG Structuring") #h(2.5pt) #pill("Emulation")
     ]
