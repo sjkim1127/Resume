@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — Resume (EN)  v10
+//  Sung Joo Kim — Resume (EN)  v11
 //  Reverse Engineering · Decompiler Systems · Program Analysis · Systems Engineering
 // ─────────────────────────────────────────────
 
@@ -146,7 +146,7 @@
 
 #section("Professional Summary")
 #text(size: 9pt, fill: rgb("#334155"))[
-  Systems and decompiler engineer focused on reverse engineering, program analysis, and Rust. Creator of Fission, a Rust-native decompiler evaluated on the public DecBench sample-set, with work spanning binary lifting, IR/CFG recovery, semantic validation, emulation, and reproducible benchmarking.
+  Systems engineer building tools that recover and analyze program behavior from compiled binaries. Creator of Fission, a Rust-native decompiler evaluated on the public DecBench sample-set, with deeper work in program analysis, control-flow recovery, emulation, semantic validation, and reproducible benchmarking.
 ]
 
 #section("Flagship System")
@@ -157,10 +157,10 @@
   url: "github.com/fission-systems/Fission",
   bdg: "Publicly benchmarked · DecBench",
 )[
-  #bullet[Fission v0.2.1 ranked *9th/12 overall* on the public DecBench sample-set, with *51/246 exact structural recoveries* and *66.5% compilability*; the results established an external baseline and exposed long-tail CFG robustness as the primary failure mode]
-  #bullet[Designed a 27-crate Rust pipeline spanning loader → SLEIGH/P-Code → NIR/PreHIR/HIR → normalization/CFG structuring → output, with separate emulator, solver, DIR, and analysis backends]
-  #bullet[Built multiple CFG-structuring strategies with typed legality evidence (`RegionProof`) and fail-closed promotion across dominator/post-dominator, side-entry/exit, alias, loop, and switch constraints]
+  #bullet[Built Fission to translate compiled binaries into structured, source-like output; v0.2.1 ranked *9th/12 overall* on the public DecBench sample-set, with *51/246 exact structural recoveries* and *66.5% compilability*]
+  #bullet[Designed a 27-crate Rust pipeline spanning binary loading, SLEIGH/P-Code lifting, NIR/PreHIR/HIR, normalization, CFG structuring, and pseudocode output, with separate emulator, solver, DIR, and analysis backends]
   #bullet[Built execution-differential validation against the same machine code under `fission-emulator`, backed by per-file regression gates, sabotage checks, and 2,500+ workspace tests]
+  #bullet[For specialist structuring work, built multiple CFG strategies with typed legality evidence (`RegionProof`) and fail-closed promotion across dominator/post-dominator, side-entry/exit, alias, loop, and switch constraints]
 ]
 
 #section("Supporting Systems")
