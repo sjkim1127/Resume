@@ -91,7 +91,7 @@
 ]
 #v(0.07cm)
 #text(size: 8.8pt, weight: "semibold", fill: muted)[
-  Fission: DecBench 9th/12 · 51/246 exact structural recoveries · 66.5% compilability · 2,500+ tests
+  Fission: public DecBench sample-set 9th/12 · 51/246 exact structural recoveries · 66.5% compilability · 2,500+ tests
   #h(0.6em)·#h(0.6em) Reversecore MCP: 120 typed tools · 1,957 tests · 87% coverage · GitHub ★180+
 ]
 #v(0.12cm)
