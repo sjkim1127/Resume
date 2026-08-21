@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — Resume (EN)  v9
+//  Sung Joo Kim — Resume (EN)  v10
 //  Reverse Engineering · Decompiler Systems · Program Analysis · Systems Engineering
 // ─────────────────────────────────────────────
 
@@ -7,53 +7,52 @@
 
 #set page(
   paper: "a4",
-  margin: (top: 1.25cm, bottom: 1.25cm, left: 1.65cm, right: 1.65cm),
+  margin: (top: 1.3cm, bottom: 1.3cm, left: 1.7cm, right: 1.7cm),
   numbering: "1 / 1",
   number-align: right + bottom,
 )
 
 #set text(
-  font: ("SF Pro Text", "Helvetica Neue", "Arial", "Apple Color Emoji"),
-  size: 8.9pt,
+  font: ("SF Pro Text", "Helvetica Neue", "Arial", "Liberation Sans", "Noto Sans"),
+  size: 9.4pt,
   lang: "en",
 )
-#set par(leading: 0.60em)
+#set par(leading: 0.58em)
 
 #let accent     = rgb("#059669")
-#let accent-dim = rgb("#ecfdf5")
 #let muted      = rgb("#64748b")
 #let dark       = rgb("#0f172a")
 #let divider    = rgb("#cbd5e1")
-#let star-bg    = rgb("#fef9c3")
-#let star-fg    = rgb("#92400e")
+#let badge-bg   = rgb("#ecfdf5")
+#let badge-fg   = rgb("#047857")
 
 #let hrule = line(length: 100%, stroke: 0.35pt + divider)
 
 #let section(title) = {
   block(sticky: true)[
-    #v(0.28cm)
-    #text(weight: "bold", size: 7.4pt, fill: accent, upper(title))
-    #v(0.04cm)
+    #v(0.25cm)
+    #text(weight: "bold", size: 7.6pt, fill: accent, upper(title))
+    #v(0.035cm)
     #hrule
-    #v(0.12cm)
+    #v(0.105cm)
   ]
 }
 
 #let badge(t) = box(
-  fill: star-bg,
+  fill: badge-bg,
   inset: (x: 3.5pt, y: 1.5pt),
   radius: 3pt,
-  text(fill: star-fg, size: 6.7pt, weight: "semibold", t)
+  text(fill: badge-fg, size: 6.8pt, weight: "semibold", t)
 )
 
 #let bullet(body) = {
   grid(
-    columns: (0.55em, 1fr),
+    columns: (0.58em, 1fr),
     gutter: 0pt,
-    text(fill: accent, size: 8.3pt, "▸"),
-    text(size: 8.55pt, fill: rgb("#334155"), body),
+    text(fill: accent, size: 8.5pt, "▸"),
+    text(size: 8.95pt, fill: rgb("#334155"), body),
   )
-  v(0.045cm)
+  v(0.035cm)
 }
 
 #let project(title: "", subtitle: "", url: "", bdg: "", body) = {
@@ -62,18 +61,18 @@
       columns: (1fr, auto),
       gutter: 0pt,
       [
-        #text(weight: "bold", size: 9.7pt, fill: dark, title)
-        #if bdg != "" { h(0.45em); badge(bdg) }
+        #text(weight: "bold", size: 10pt, fill: dark, title)
+        #if bdg != "" { h(0.42em); badge(bdg) }
       ],
       align(right + horizon,
-        link("https://" + url, text(fill: accent, size: 7.2pt, url)))
+        link("https://" + url, text(fill: accent, size: 7.3pt, url)))
     )
-    #v(0.02cm)
-    #text(size: 8.15pt, fill: muted, style: "italic", subtitle)
-    #v(0.07cm)
+    #v(0.015cm)
+    #text(size: 8.35pt, fill: muted, style: "italic", subtitle)
+    #v(0.055cm)
   ]
   body
-  v(0.16cm)
+  v(0.13cm)
 }
 
 #let role(title: "", meta: "", date: "", body) = {
@@ -82,16 +81,16 @@
       columns: (1fr, auto),
       gutter: 0pt,
       [
-        #text(weight: "bold", size: 9.2pt, fill: dark, title)
-        #v(0.02cm)
-        #text(size: 8pt, fill: muted, meta)
+        #text(weight: "bold", size: 9.45pt, fill: dark, title)
+        #v(0.015cm)
+        #text(size: 8.2pt, fill: muted, meta)
       ],
-      align(right, text(fill: muted, size: 7.8pt, date)),
+      align(right, text(fill: muted, size: 8pt, date)),
     )
-    #v(0.07cm)
+    #v(0.055cm)
   ]
   body
-  v(0.14cm)
+  v(0.10cm)
 }
 
 #let selected-work(title: "", url: "", body) = {
@@ -99,40 +98,40 @@
     #grid(
       columns: (1fr, auto),
       gutter: 0pt,
-      text(weight: "bold", size: 8.9pt, fill: dark, title),
+      text(weight: "bold", size: 9.05pt, fill: dark, title),
       align(right + horizon,
-        link("https://" + url, text(fill: accent, size: 7.1pt, url)))
+        link("https://" + url, text(fill: accent, size: 7.2pt, url)))
     )
-    #v(0.035cm)
-    #text(size: 8.25pt, fill: rgb("#334155"), body)
-    #v(0.11cm)
+    #v(0.025cm)
+    #text(size: 8.55pt, fill: rgb("#334155"), body)
+    #v(0.09cm)
   ]
 }
 
 #let skill-row(cat, items) = {
   grid(
-    columns: (3.0cm, 1fr),
+    columns: (3.05cm, 1fr),
     gutter: 0pt,
-    text(weight: "semibold", size: 8pt, fill: dark, cat),
-    text(size: 8pt, fill: muted, items),
+    text(weight: "semibold", size: 8.25pt, fill: dark, cat),
+    text(size: 8.25pt, fill: muted, items),
   )
-  v(0.065cm)
+  v(0.055cm)
 }
 
 // ══════════════════════════════════════════════
-//  PAGE 1 — PROFILE + CORE SYSTEMS
+//  PAGE 1 — PROFILE + FLAGSHIP SYSTEM
 // ══════════════════════════════════════════════
 #align(center)[
   #text(size: 20pt, weight: "bold", fill: dark, "Sung Joo Kim")
-  #v(0.08cm)
+  #v(0.07cm)
   #text(
-    size: 8.6pt, weight: "semibold", fill: rgb("#334155"),
+    size: 8.8pt, weight: "semibold", fill: rgb("#334155"),
     "Reverse Engineering  ·  Decompiler Systems  ·  Program Analysis  ·  Systems Engineering"
   )
-  #v(0.035cm)
-  #text(size: 8.2pt, fill: muted, "Seoul, South Korea")
-  #v(0.10cm)
-  #text(size: 8pt, fill: muted)[
+  #v(0.03cm)
+  #text(size: 8.35pt, fill: muted, "Seoul, South Korea")
+  #v(0.085cm)
+  #text(size: 8.15pt, fill: muted)[
     #link("mailto:developermodekorea@gmail.com")[developermodekorea\@gmail.com]
     #h(0.45em)·#h(0.45em)
     #link("https://atariboy.vercel.app")[Portfolio]
@@ -142,28 +141,29 @@
     #link("https://www.linkedin.com/in/sung-joo-kim-718a93303/")[LinkedIn]
   ]
 ]
-#v(0.08cm)
+#v(0.07cm)
 #hrule
 
 #section("Professional Summary")
-#text(size: 8.65pt, fill: rgb("#334155"))[
-  Systems engineer focused on decompilers, program analysis, reverse engineering, and Rust.
-  Builds IR/CFG infrastructure, semantic validation systems, and low-level analysis tooling with an emphasis on measurable correctness, reproducibility, and explicit ownership boundaries.
+#text(size: 9pt, fill: rgb("#334155"))[
+  Systems and decompiler engineer focused on reverse engineering, program analysis, and Rust. Creator of Fission, a Rust-native decompiler independently evaluated on DecBench, with work spanning binary lifting, IR/CFG recovery, semantic validation, emulation, and reproducible benchmarking.
 ]
 
-#section("Featured Systems")
+#section("Flagship System")
 
 #project(
   title: "Fission",
   subtitle: "Rust-native decompiler and program-analysis framework",
   url: "github.com/fission-systems/Fission",
-  bdg: "DecBench #9 / 12",
+  bdg: "Publicly benchmarked · DecBench",
 )[
-  #bullet[Designed a 27-crate Rust pipeline spanning loader → SLEIGH/P-Code → NIR/PreHIR/HIR → normalization/CFG structuring → output, plus emulator, solver, DIR, and analysis backends; made 125K+ SLEIGH constructor templates across 133 language variants runtime-reachable]
-  #bullet[Built multiple CFG-structuring strategies with typed legality evidence (`RegionProof`) and fail-closed fallback for unsafe region promotion, covering dominator/post-dominator, side-entry/exit, alias, loop, and switch constraints]
-  #bullet[Fission v0.2.1 ranked *9th of 12 decompilers* on the public DecBench leaderboard; recorded 51 exact Structure GED recoveries and 66.5% compilability, giving an external quantitative target for long-tail CFG robustness]
+  #bullet[Fission v0.2.1 ranked *9th/12 overall* on the public DecBench sample-set, with *51/246 exact structural recoveries* and *66.5% compilability*; the results established an external baseline and exposed long-tail CFG robustness as the primary failure mode]
+  #bullet[Designed a 27-crate Rust pipeline spanning loader → SLEIGH/P-Code → NIR/PreHIR/HIR → normalization/CFG structuring → output, with separate emulator, solver, DIR, and analysis backends]
+  #bullet[Built multiple CFG-structuring strategies with typed legality evidence (`RegionProof`) and fail-closed promotion across dominator/post-dominator, side-entry/exit, alias, loop, and switch constraints]
   #bullet[Built execution-differential validation against the same machine code under `fission-emulator`, backed by per-file regression gates, sabotage checks, and 2,500+ workspace tests]
 ]
+
+#section("Supporting Systems")
 
 #project(
   title: "fission-benchmark",
@@ -171,7 +171,7 @@
   url: "github.com/fission-systems/fission-benchmark",
 )[
   #bullet[Unified nine decompilers behind isolated Docker/FastAPI adapters with same-function integrity, execution-oracle ranking, explicit coverage/failure accounting, and layered decode → P-Code → CFG → function-discovery parity checks]
-  #bullet[Designed deterministic 80/20 dev/holdout and cross-compiler/optimization/ISA matrices plus fail-closed publication gates requiring oracle, provenance, measurement-health, and anti-overfitting evidence before results are promoted]
+  #bullet[Designed deterministic 80/20 dev/holdout and cross-compiler/optimization/ISA matrices plus fail-closed publication gates requiring oracle, provenance, measurement-health, and anti-overfitting evidence]
 ]
 
 #project(
@@ -241,11 +241,11 @@
   columns: (1fr, auto),
   gutter: 0pt,
   [
-    #text(weight: "semibold", size: 8.7pt, fill: dark, "Gyeongbok University")
+    #text(weight: "semibold", size: 8.85pt, fill: dark, "Gyeongbok University")
     #h(0.35em)
-    #text(size: 8.1pt, fill: muted, "· Department of Software Convergence · Leave of Absence")
+    #text(size: 8.25pt, fill: muted, "· Department of Software Convergence · Leave of Absence")
   ],
-  align(right, text(fill: muted, size: 7.8pt, "South Korea")),
+  align(right, text(fill: muted, size: 8pt, "South Korea")),
 )
-#v(0.08cm)
-#skill-row("Languages", "Korean — Native · English — Technical reading/writing; limited spoken")
+#v(0.075cm)
+#skill-row("Languages", "Korean — Native · English — Strong technical reading/writing; limited spoken proficiency")

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — LinkedIn Resume Snapshot  v3
+//  Sung Joo Kim — LinkedIn Resume Snapshot  v4
 //  One-page landscape overview optimized for LinkedIn media preview
 // ─────────────────────────────────────────────
 
@@ -87,11 +87,11 @@
 #v(0.09cm)
 
 #text(size: 10.25pt, fill: body)[
-  Independent systems engineer building low-level software around binary semantics, IR/CFG recovery, reproducible evaluation, security automation, and native Rust pipelines. I prioritize measurable correctness, explicit ownership boundaries, and inspectable failure modes.
+  Systems and decompiler engineer building low-level software around binary semantics, IR/CFG recovery, semantic validation, reproducible evaluation, security automation, and native Rust pipelines.
 ]
 #v(0.07cm)
 #text(size: 8.8pt, weight: "semibold", fill: muted)[
-  Fission: 27 Rust crates · DecBench sample 224/224 binaries, 250/250 functions · NIR gotos 2,089 → 621
+  Fission: DecBench 9th/12 · 51/246 exact structural recoveries · 66.5% compilability · 2,500+ tests
   #h(0.6em)·#h(0.6em) Reversecore MCP: 120 typed tools · 1,957 tests · 87% coverage · GitHub ★180+
 ]
 #v(0.12cm)
@@ -115,9 +115,9 @@
         align(right + horizon, link("https://github.com/fission-systems/Fission", text(size: 8pt, fill: accent, "github.com/fission-systems/Fission"))),
       )
       #v(0.055cm)
+      #bullet[Public DecBench sample-set: 9th/12 overall, 51/246 exact structural recoveries, and 66.5% compilability.]
       #bullet[Owns loader → SLEIGH/P-Code → NIR/PreHIR/HIR → normalization/structuring → output, plus type recovery, emulation, solver, and analysis backends.]
-      #bullet[Implements Ghidra CollapseStructure, angr/Phoenix folding, and DREAM reaching-condition structuring over a shared live shrinking `CollapseGraph`.]
-      #bullet[DecBench sample: all 224 binaries / 250 functions decompiled; explicit gotos reduced 2,089 → 621 in NIR and 1,983 → 621 in HIR versus v0.1.9.]
+      #bullet[Implements multiple CFG-structuring strategies with typed legality evidence and fail-closed recovery for unsafe region promotion.]
       #bullet[Execution-differential correctness against the same machine code under `fission-emulator`, with per-file regression gates and 2,500+ workspace tests.]
       #v(0.035cm)
       #pill("Rust") #h(2.5pt) #pill("SLEIGH / P-Code") #h(2.5pt) #pill("IR / Midend") #h(2.5pt) #pill("CFG Structuring") #h(2.5pt) #pill("Emulation")
@@ -135,7 +135,7 @@
     #card(
       "fission-benchmark",
       "Reproducible decompiler measurement",
-      [Nine decompilers, same-function contracts, original-binary semantic ranking, deterministic holdout matrices, fail-closed publication gates, and a 34K+ function scale track.],
+      [Nine decompilers, same-function contracts, original-binary semantic ranking, deterministic holdout matrices, and fail-closed publication gates.],
     )
     #v(0.045cm)
     #card(
@@ -164,9 +164,9 @@
     [Rust MCP server with tree-sitter/SCIP symbol and call-edge indexing, SQLite persistence, semantic/fuzzy retrieval, and precise source-range reads.],
   ),
   card(
-    "Eon",
-    "Typed Rust domain architecture",
-    [Deterministic calculation engines split into owned crates behind an `eon-service` façade, consumed by a Dioxus Web/WASM UI through the same typed boundary.],
+    "Engineering profile",
+    "Evidence-driven systems work",
+    [Differential testing · semantic oracles · reproducible benchmarks · IR/CFG design · binary analysis · Rust systems engineering.],
   ),
 )
 #v(0.08cm)

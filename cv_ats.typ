@@ -1,0 +1,92 @@
+// ATS-friendly English resume: single-column, text-first layout.
+#set document(title: "Sung Joo Kim — ATS Resume", author: "Sung Joo Kim")
+#set page(paper: "a4", margin: 1.65cm, numbering: "1 / 1")
+#set text(font: ("Liberation Sans", "Noto Sans", "Arial"), size: 10pt, lang: "en")
+#set par(leading: 0.62em)
+
+#let heading(t) = {
+  v(0.22cm)
+  text(weight: "bold", size: 10.5pt, t)
+  v(0.04cm)
+  line(length: 100%, stroke: 0.35pt)
+  v(0.08cm)
+}
+
+#align(center)[
+  #text(size: 18pt, weight: "bold", "Sung Joo Kim")
+  #v(0.05cm)
+  #text(weight: "semibold", "Reverse Engineering · Decompiler Systems · Program Analysis · Systems Engineering")
+  #v(0.04cm)
+  Seoul, South Korea
+  #v(0.04cm)
+  developermodekorea\@gmail.com · github.com/sjkim1127 · linkedin.com/in/sung-joo-kim-718a93303 · atariboy.vercel.app
+]
+
+#heading("PROFESSIONAL SUMMARY")
+Systems and decompiler engineer focused on reverse engineering, program analysis, and Rust. Creator of Fission, a Rust-native decompiler independently evaluated on DecBench, with work spanning binary lifting, IR/CFG recovery, semantic validation, emulation, and reproducible benchmarking.
+
+#heading("FLAGSHIP SYSTEM — FISSION")
+#text(weight: "bold", "Fission — Rust-native decompiler and program-analysis framework")
+#v(0.02cm)
+github.com/fission-systems/Fission
+
+- Fission v0.2.1 ranked 9th/12 overall on the public DecBench sample-set, with 51/246 exact structural recoveries and 66.5% compilability; the results established an external baseline and exposed long-tail CFG robustness as the primary failure mode.
+- Designed a 27-crate Rust pipeline spanning loader, SLEIGH/P-Code, NIR/PreHIR/HIR, normalization, CFG structuring, pseudocode output, emulation, solver integration, DIR, and analysis backends.
+- Built multiple CFG-structuring strategies with typed legality evidence (RegionProof) and fail-closed promotion across dominator/post-dominator, side-entry/exit, alias, loop, and switch constraints.
+- Built execution-differential validation against the same machine code under fission-emulator, backed by per-file regression gates, sabotage checks, and 2,500+ workspace tests.
+
+#heading("SUPPORTING SYSTEMS")
+#text(weight: "bold", "fission-benchmark — Reproducible decompiler evaluation and semantic-oracle infrastructure")
+#v(0.02cm)
+github.com/fission-systems/fission-benchmark
+
+- Unified nine decompilers behind isolated Docker/FastAPI adapters with same-function integrity, execution-oracle ranking, explicit coverage/failure accounting, and layered decode, P-Code, CFG, and function-discovery parity checks.
+- Designed deterministic 80/20 dev/holdout and cross-compiler/optimization/ISA matrices plus fail-closed publication gates requiring oracle, provenance, measurement-health, and anti-overfitting evidence.
+
+#v(0.08cm)
+#text(weight: "bold", "Reversecore_MCP — Security-first MCP platform for AI-assisted reverse engineering · GitHub 180+ stars")
+#v(0.02cm)
+github.com/sjkim1127/Reversecore_MCP
+
+- Unified 120 typed tools across Radare2/r2ghidra, angr, CAPA, YARA, LIEF, Volatility 3, and related static, malware, vulnerability, and forensic analysis engines.
+- Built pooled analysis infrastructure, SQLite memory, Redis/arq jobs, SHA-256 caching, shell-free execution, TOCTOU/symlink-aware path validation, and non-root Docker limits; maintained 1,957 tests at 87% coverage.
+
+#heading("PROFESSIONAL EXPERIENCE")
+#text(weight: "bold", "Independent Software Engineer — Open Source")
+Independent · Seoul, South Korea · Nov 2025 – Present
+
+- Own architecture, core implementation, testing/benchmarking, CI, documentation, and release lifecycle for public low-level and developer-tooling systems; use ADRs, quality gates, and measured rollback/rejection rather than preserving regressions.
+
+#v(0.08cm)
+#text(weight: "bold", "Freelance Software Engineer")
+Self-employed · Seoul, South Korea · Remote · Mar 2025 – Oct 2025
+
+- Delivered 10 paid engagements across automation, crawlers, custom software, MCP servers, and AI-driven web agents, owning requirements through deployment/support; all 6 public client reviews were 5.0/5.0.
+
+#heading("SELECTED TECHNICAL WORK")
+#text(weight: "bold", "EverPlanet Client Reverse Engineering")
+ — Reverse-engineered a discontinued 32-bit Windows client with Ghidra, Frida, and x64dbg; reconstructed proprietary packet framing/hash/IV and PIN/CHI decoding behavior and built runtime instrumentation for local server-emulation experiments. github.com/sjkim1127/Everplanet_Reverse_Engineering
+
+#v(0.06cm)
+#text(weight: "bold", "Dioxuscut")
+ — Rust-native programmatic video renderer with a native Scene IR, tiny-skia CPU rasterization, experimental wgpu rendering, Taffy layout, FFmpeg encode/decode, bounded-memory parallel frame rendering, and multi-track audio mixing. github.com/sjkim1127/Dioxuscut
+
+#v(0.06cm)
+#text(weight: "bold", "fossil-mcp")
+ — Rust MCP implementation-search engine using tree-sitter/SCIP symbol and call-edge indexing, SQLite persistence, semantic/fuzzy retrieval, and source line-range reads for source-grounded implementation discovery. github.com/sjkim1127/fossil-mcp
+
+#heading("TECHNICAL EXPERTISE")
+Focus: Decompiler Architecture, Program Analysis, IR/Midend Design, CFG Structuring, Binary Analysis, Systems Engineering
+
+Languages: Rust, Python, C, C++, TypeScript, x86/x64 Assembly
+
+Program Analysis & RE: SLEIGH/P-Code, Data Flow, Type Recovery, Emulation, Symbolic/Concolic Execution, Ghidra, Radare2, angr, Frida
+
+Engineering: Differential Testing, Semantic Oracles, Reproducible Evaluation, Docker, GitHub Actions, FastAPI, Linux
+
+#heading("EDUCATION & LANGUAGES")
+#text(weight: "bold", "Gyeongbok University") — Department of Software Convergence · Leave of Absence · South Korea
+
+Korean — Native
+
+English — Strong technical reading/writing; limited spoken proficiency

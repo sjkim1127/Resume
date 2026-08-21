@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — Resume (KO)  v13
+//  Sung Joo Kim — Resume (KO)  v14
 //  Reverse Engineering · Decompiler Systems · Program Analysis · Systems Engineering
 // ─────────────────────────────────────────────
 
@@ -7,64 +7,52 @@
 
 #set page(
   paper: "a4",
-  margin: (top: 1.35cm, bottom: 1.35cm, left: 1.8cm, right: 1.8cm),
+  margin: (top: 1.3cm, bottom: 1.3cm, left: 1.75cm, right: 1.75cm),
   numbering: "1 / 1",
   number-align: right + bottom,
 )
 
 #set text(
   font: ("Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR", "Liberation Sans", "Apple Color Emoji"),
-  size: 9pt,
+  size: 9.4pt,
   lang: "ko",
 )
-
-#set par(leading: 0.60em)
+#set par(leading: 0.58em)
 
 #let accent     = rgb("#059669")
-#let accent-dim = rgb("#ecfdf5")
 #let muted      = rgb("#64748b")
 #let dark       = rgb("#0f172a")
 #let divider    = rgb("#cbd5e1")
-#let star-bg    = rgb("#fef9c3")
-#let star-fg    = rgb("#92400e")
+#let badge-bg   = rgb("#ecfdf5")
+#let badge-fg   = rgb("#047857")
 
 #let hrule = line(length: 100%, stroke: 0.35pt + divider)
 
 #let section(title) = {
   block(sticky: true)[
-    #v(0.30cm)
-    #text(weight: "bold", size: 7.4pt, fill: accent, upper(title))
-    #v(0.04cm)
+    #v(0.25cm)
+    #text(weight: "bold", size: 7.6pt, fill: accent, upper(title))
+    #v(0.035cm)
     #hrule
-    #v(0.13cm)
+    #v(0.105cm)
   ]
 }
 
 #let badge(t) = box(
-  fill: star-bg,
+  fill: badge-bg,
   inset: (x: 3.5pt, y: 1.5pt),
   radius: 3pt,
-  text(fill: star-fg, size: 6.8pt, weight: "semibold", t)
+  text(fill: badge-fg, size: 6.8pt, weight: "semibold", t)
 )
 
 #let bullet(body) = {
   grid(
-    columns: (0.55em, 1fr),
+    columns: (0.58em, 1fr),
     gutter: 0pt,
-    text(fill: accent, size: 8.3pt, "▸"),
-    text(size: 8.55pt, fill: rgb("#334155"), body),
+    text(fill: accent, size: 8.5pt, "▸"),
+    text(size: 8.95pt, fill: rgb("#334155"), body),
   )
-  v(0.045cm)
-}
-
-#let skill-row(cat, items) = {
-  grid(
-    columns: (3.1cm, 1fr),
-    gutter: 0pt,
-    text(weight: "semibold", size: 8pt, fill: dark, cat),
-    text(size: 8pt, fill: muted, items),
-  )
-  v(0.065cm)
+  v(0.035cm)
 }
 
 #let project(title: "", subtitle: "", url: "", bdg: "", body) = {
@@ -73,18 +61,18 @@
       columns: (1fr, auto),
       gutter: 0pt,
       [
-        #text(weight: "bold", size: 9.8pt, fill: dark, title)
-        #if bdg != "" { h(0.4em); badge(bdg) }
+        #text(weight: "bold", size: 10pt, fill: dark, title)
+        #if bdg != "" { h(0.42em); badge(bdg) }
       ],
       align(right + horizon,
         link("https://" + url, text(fill: accent, size: 7.3pt, url)))
     )
-    #v(0.025cm)
-    #text(size: 8.15pt, fill: muted, style: "italic", subtitle)
-    #v(0.075cm)
+    #v(0.015cm)
+    #text(size: 8.35pt, fill: muted, style: "italic", subtitle)
+    #v(0.055cm)
   ]
   body
-  v(0.18cm)
+  v(0.13cm)
 }
 
 #let role(title: "", meta: "", date: "", body) = {
@@ -93,16 +81,16 @@
       columns: (1fr, auto),
       gutter: 0pt,
       [
-        #text(weight: "bold", size: 9.3pt, fill: dark, title)
-        #v(0.025cm)
-        #text(size: 8pt, fill: muted, meta)
+        #text(weight: "bold", size: 9.45pt, fill: dark, title)
+        #v(0.015cm)
+        #text(size: 8.2pt, fill: muted, meta)
       ],
-      align(right, text(fill: muted, size: 7.8pt, date)),
+      align(right, text(fill: muted, size: 8pt, date)),
     )
-    #v(0.075cm)
+    #v(0.055cm)
   ]
   body
-  v(0.16cm)
+  v(0.10cm)
 }
 
 #let selected-work(title: "", url: "", body) = {
@@ -110,32 +98,42 @@
     #grid(
       columns: (1fr, auto),
       gutter: 0pt,
-      text(weight: "bold", size: 9pt, fill: dark, title),
+      text(weight: "bold", size: 9.05pt, fill: dark, title),
       align(right + horizon,
         link("https://" + url, text(fill: accent, size: 7.2pt, url)))
     )
-    #v(0.035cm)
-    #text(size: 8.3pt, fill: rgb("#334155"), body)
-    #v(0.13cm)
+    #v(0.025cm)
+    #text(size: 8.55pt, fill: rgb("#334155"), body)
+    #v(0.09cm)
   ]
 }
 
+#let skill-row(cat, items) = {
+  grid(
+    columns: (3.1cm, 1fr),
+    gutter: 0pt,
+    text(weight: "semibold", size: 8.25pt, fill: dark, cat),
+    text(size: 8.25pt, fill: muted, items),
+  )
+  v(0.055cm)
+}
+
 // ══════════════════════════════════════════════
-//  PAGE 1 — PROFILE + CORE SYSTEMS
+//  PAGE 1 — PROFILE + FLAGSHIP SYSTEM
 // ══════════════════════════════════════════════
 #align(center)[
   #text(size: 20pt, weight: "bold", fill: dark, "김성주")
   #h(0.28em)
   #text(size: 13pt, weight: "regular", fill: muted, "· Sung Joo Kim")
-  #v(0.08cm)
+  #v(0.07cm)
   #text(
-    size: 8.6pt, weight: "semibold", fill: rgb("#334155"),
+    size: 8.8pt, weight: "semibold", fill: rgb("#334155"),
     "Reverse Engineering  ·  Decompiler Systems  ·  Program Analysis  ·  Systems Engineering"
   )
-  #v(0.035cm)
-  #text(size: 8.2pt, fill: muted, "Seoul, South Korea")
-  #v(0.10cm)
-  #text(size: 8pt, fill: muted)[
+  #v(0.03cm)
+  #text(size: 8.35pt, fill: muted, "Seoul, South Korea")
+  #v(0.085cm)
+  #text(size: 8.15pt, fill: muted)[
     #link("mailto:developermodekorea@gmail.com")[developermodekorea\@gmail.com]
     #h(0.45em)·#h(0.45em)
     #link("https://atariboy.vercel.app")[Portfolio]
@@ -145,28 +143,29 @@
     #link("https://www.linkedin.com/in/sung-joo-kim-718a93303/")[LinkedIn]
   ]
 ]
-#v(0.08cm)
+#v(0.07cm)
 #hrule
 
 #section("Professional Summary")
-#text(size: 8.6pt, fill: rgb("#334155"))[
-  디컴파일러, 프로그램 분석, 리버스 엔지니어링과 Rust 시스템 개발에 집중하는 시스템 엔지니어입니다.
-  IR/CFG 인프라, 의미 검증 시스템, 저수준 분석 도구를 설계·구현하며 measurable correctness, 재현성, 명확한 ownership boundary를 우선합니다.
+#text(size: 9pt, fill: rgb("#334155"))[
+  리버스 엔지니어링, 프로그램 분석, Rust에 집중하는 시스템·디컴파일러 엔지니어입니다. Rust-native 디컴파일러 Fission을 설계·개발하고 있으며, binary lifting, IR/CFG 복구, semantic validation, emulation, 재현 가능한 benchmark infrastructure를 직접 구축합니다.
 ]
 
-#section("Featured Systems")
+#section("Flagship System")
 
 #project(
   title: "Fission",
   subtitle: "Rust-native decompiler and program-analysis framework",
   url: "github.com/fission-systems/Fission",
-  bdg: "DecBench #9 / 12",
+  bdg: "Publicly benchmarked · DecBench",
 )[
-  #bullet[27개 Rust crate로 loader → SLEIGH/P-Code → NIR/PreHIR/HIR → normalize/CFG structuring → output pipeline을 구성하고 emulator·solver·DIR·analysis backend를 분리; 125K+ SLEIGH constructor template과 133개 language variant를 runtime-reachable 상태로 연결]
+  #bullet[Fission v0.2.1이 공개 DecBench sample-set에서 *12개 디컴파일러 중 9위*를 기록했고, *51/246 exact structural recoveries*와 *66.5% compilability*를 달성; 외부 baseline을 확보하고 long-tail CFG robustness를 핵심 개선 과제로 식별]
+  #bullet[27개 Rust crate로 loader → SLEIGH/P-Code → NIR/PreHIR/HIR → normalization/CFG structuring → output pipeline을 설계하고 emulator·solver·DIR·analysis backend를 분리]
   #bullet[여러 CFG structuring 전략과 typed legality evidence인 `RegionProof`를 구축하고 dominator/post-dominator, side-entry/exit, alias, loop, switch 조건이 불충분한 region은 fail-closed 방식으로 structured syntax 승격을 거부]
-  #bullet[Fission v0.2.1이 공개 DecBench leaderboard에서 *12개 디컴파일러 중 9위*를 기록; Structure GED exact recovery 51건, compilability 66.5%를 기록해 long-tail CFG robustness를 다음 정량 개선 목표로 식별]
-  #bullet[디컴파일 결과를 동일 machine code의 `fission-emulator` 실행과 비교하는 execution-differential validation을 구축하고 per-file regression gate, sabotage check, 2,500+ workspace test로 의미 보존 회귀를 탐지]
+  #bullet[동일 machine code의 `fission-emulator` 실행과 디컴파일 결과를 비교하는 execution-differential validation을 구축하고 per-file regression gate, sabotage check, 2,500+ workspace test로 의미 보존 회귀를 탐지]
 ]
+
+#section("Supporting Systems")
 
 #project(
   title: "fission-benchmark",
@@ -184,7 +183,7 @@
   bdg: "★ 180+",
 )[
   #bullet[Radare2/r2ghidra, angr, CAPA, YARA, LIEF, Volatility 3 등 정적 분석·악성코드·취약점·포렌식 엔진을 120개 typed MCP tool로 통합]
-  #bullet[Radare2 pool, SQLite memory, Redis/arq job, SHA-256 cache와 shell-free execution, TOCTOU/symlink-aware path validation, non-root Docker 제한을 구축; 1,957 tests와 87% coverage 유지]
+  #bullet[pooled analysis infrastructure, SQLite memory, Redis/arq job, SHA-256 cache와 shell-free execution, TOCTOU/symlink-aware path validation, non-root Docker 제한을 구축; 1,957 tests와 87% coverage 유지]
 ]
 
 #pagebreak()
@@ -239,38 +238,23 @@
 #skill-row("Program Analysis & RE", "SLEIGH/P-Code · Data-Flow · Type Recovery · Emulation · Symbolic/Concolic · Ghidra · Radare2 · angr · Frida")
 #skill-row("Evaluation & Infra", "Differential Testing · Semantic Oracles · Reproducible Evaluation · Docker · GitHub Actions · FastAPI · Linux")
 
-#section("Education")
+#section("Education & Languages")
 #grid(
   columns: (1fr, auto),
   gutter: 0pt,
   [
-    #text(weight: "semibold", size: 9.2pt, fill: dark, "경복대학교")
+    #text(weight: "semibold", size: 8.85pt, fill: dark, "경복대학교")
     #h(0.35em)
-    #text(size: 8.2pt, fill: muted, "· 소프트웨어융합과 · 휴학")
+    #text(size: 8.25pt, fill: muted, "· 소프트웨어융합과 · 휴학")
   ],
-  align(right, text(fill: muted, size: 7.8pt, "2024.03 – 현재")),
+  align(right, text(fill: muted, size: 8pt, "2024.03 – 현재")),
 )
-#v(0.055cm)
-#text(size: 8pt, fill: muted, "Relevant coursework: Computer Architecture, Software Engineering")
-#v(0.14cm)
-
+#v(0.07cm)
 #grid(
-  columns: (1fr, auto),
+  columns: (2.6cm, 1fr, 2.6cm, 1.7fr),
   gutter: 0pt,
-  [
-    #text(weight: "semibold", size: 9.1pt, fill: dark, "St. Joseph's Institution International School Malaysia")
-    #h(0.35em)
-    #text(size: 8.1pt, fill: muted, "· Secondary School")
-  ],
-  align(right, text(fill: muted, size: 7.8pt, "2017 – 2019")),
-)
-
-#section("Languages")
-#grid(
-  columns: (2.7cm, 1fr, 2.7cm, 1.6fr),
-  gutter: 0pt,
-  text(weight: "semibold", size: 8pt, fill: dark, "Korean"),
-  text(size: 8pt, fill: muted, "Native"),
-  text(weight: "semibold", size: 8pt, fill: dark, "English"),
-  text(size: 8pt, fill: muted, "Technical reading/writing proficiency; limited spoken English"),
+  text(weight: "semibold", size: 8.25pt, fill: dark, "Korean"),
+  text(size: 8.25pt, fill: muted, "Native"),
+  text(weight: "semibold", size: 8.25pt, fill: dark, "English"),
+  text(size: 8.25pt, fill: muted, "Strong technical reading/writing; limited spoken proficiency"),
 )
