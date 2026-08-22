@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────
-//  Sung Joo Kim — Resume (EN)  v12
+//  Sung Joo Kim — Resume (EN)  v13
 //  Reverse Engineering · Decompiler Systems · Program Analysis · Systems Engineering
 // ─────────────────────────────────────────────
 
@@ -197,6 +197,14 @@
   date: "Nov 2025 – Present",
 )[
   #bullet[Own architecture, core implementation, testing/benchmarking, CI, documentation, and release lifecycle for public low-level and developer-tooling systems; use ADRs, quality gates, and measured rollback/rejection rather than preserving regressions]
+]
+
+#role(
+  title: "Technical Mentor — Freelance",
+  meta: "Independent  ·  Seoul, South Korea  ·  Remote",
+  date: "Jul 2025 – Present",
+)[
+  #bullet[Provided one-on-one software-engineering mentorship to two beginners, covering project planning, system design, testing, Git workflows, and AI-assisted development; both later applied the training professionally, one as a freelance developer and the other in an independent business]
 ]
 
 #role(

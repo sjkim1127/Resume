@@ -58,6 +58,12 @@ Independent · Seoul, South Korea · Nov 2025 – Present
 - Own architecture, core implementation, testing/benchmarking, CI, documentation, and release lifecycle for public low-level and developer-tooling systems; use ADRs, quality gates, and measured rollback/rejection rather than preserving regressions.
 
 #v(0.08cm)
+#text(weight: "bold", "Technical Mentor — Freelance")
+Independent · Seoul, South Korea · Remote · Jul 2025 – Present
+
+- Provided one-on-one software-engineering mentorship to two beginners, covering project planning, system design, testing, Git workflows, and AI-assisted development; both later applied the training professionally, one as a freelance developer and the other in an independent business.
+
+#v(0.08cm)
 #text(weight: "bold", "Freelance Software Engineer")
 Self-employed · Seoul, South Korea · Remote · Mar 2025 – Oct 2025
 
