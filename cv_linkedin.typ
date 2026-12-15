@@ -70,7 +70,7 @@
     #text(size: 8.9pt, fill: muted)[
       Seoul, South Korea  ·  #link("mailto:developermodekorea@gmail.com")[developermodekorea\@gmail.com]
       #h(0.4em)·#h(0.4em)#link("https://github.com/sjkim1127")[GitHub]
-      #h(0.4em)·#h(0.4em)#link("https://www.linkedin.com/in/sung-joo-kim-718a93303/")[LinkedIn]
+      #h(0.4em)·#h(0.4em)#link("https://www.linkedin.com/in/sjkim1127/")[LinkedIn]
       #h(0.4em)·#h(0.4em)#link("https://atariboy.vercel.app")[Portfolio]
     ]
   ],
@@ -180,6 +180,6 @@
     *Core:* Rust · Python · C/C++ · x86/x64 · Ghidra · Radare2 · angr · Frida · Docker · GitHub Actions · FFmpeg · wgpu
   ],
   align(right + horizon, text(size: 8.45pt, fill: accent)[
-    #link("https://github.com/sjkim1127")[github.com/sjkim1127]  ·  #link("https://www.linkedin.com/in/sung-joo-kim-718a93303/")[LinkedIn]
+    #link("https://github.com/sjkim1127")[github.com/sjkim1127]  ·  #link("https://www.linkedin.com/in/sjkim1127/")[LinkedIn]
   ]),
 )

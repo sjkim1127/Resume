@@ -138,7 +138,7 @@
     #h(0.45em)·#h(0.45em)
     #link("https://github.com/sjkim1127")[GitHub]
     #h(0.45em)·#h(0.45em)
-    #link("https://www.linkedin.com/in/sung-joo-kim-718a93303/")[LinkedIn]
+    #link("https://www.linkedin.com/in/sjkim1127/")[LinkedIn]
   ]
 ]
 #v(0.07cm)
