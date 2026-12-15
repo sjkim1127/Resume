@@ -134,8 +134,6 @@
   #text(size: 8.15pt, fill: muted)[
     #link("mailto:developermodekorea@gmail.com")[developermodekorea\@gmail.com]
     #h(0.45em)·#h(0.45em)
-    #link("https://atariboy.vercel.app")[Portfolio]
-    #h(0.45em)·#h(0.45em)
     #link("https://github.com/sjkim1127")[GitHub]
     #h(0.45em)·#h(0.45em)
     #link("https://www.linkedin.com/in/sjkim1127/")[LinkedIn]

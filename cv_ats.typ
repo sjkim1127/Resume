@@ -19,7 +19,7 @@
   #v(0.04cm)
   Seoul, South Korea
   #v(0.04cm)
-  developermodekorea\@gmail.com · github.com/sjkim1127 · linkedin.com/in/sjkim1127 · atariboy.vercel.app
+  developermodekorea\@gmail.com · github.com/sjkim1127 · linkedin.com/in/sjkim1127
 ]
 
 #heading("PROFESSIONAL SUMMARY")

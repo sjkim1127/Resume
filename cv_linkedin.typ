@@ -71,7 +71,6 @@
       Seoul, South Korea  ·  #link("mailto:developermodekorea@gmail.com")[developermodekorea\@gmail.com]
       #h(0.4em)·#h(0.4em)#link("https://github.com/sjkim1127")[GitHub]
       #h(0.4em)·#h(0.4em)#link("https://www.linkedin.com/in/sjkim1127/")[LinkedIn]
-      #h(0.4em)·#h(0.4em)#link("https://atariboy.vercel.app")[Portfolio]
     ]
   ],
   align(right + horizon)[
